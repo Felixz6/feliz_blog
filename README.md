@@ -25,7 +25,8 @@ Feliz Lab 是用 Astro 6 和 TypeScript 写的个人博客，主题为 Fuyukawa 
 | 路径 | 内容 |
 | --- | --- |
 | `/` | 首页：Hero、个人资料终端卡片、最近文章、本地日期时间 |
-| `/blog/`、`/blog/<slug>/` | 文章归档、分类筛选、Pagefind 搜索；文章页带目录、代码复制、图片查看、打印样式 |
+| `/blog/`、`/blog/<slug>/` | 文章归档、分类筛选、Pagefind 搜索；文章页带 `h2/h3` 目录、阅读时长、相邻文章导航、代码复制、图片查看、打印样式 |
+| `/rss.xml` | 博客 RSS 2.0 订阅源 |
 | `/projects/` | WORKS：项目展示、CTF 解题笔记、开源仓库入口 |
 | `/projects/<project>/`、`/projects/<project>/docs/...` | 项目介绍与文档（项目 ID：`src-skill`、`recon-mcp`） |
 | `/projects/ctf-notes/...` | Web CTF 笔记目录与章节 |
@@ -38,9 +39,9 @@ Feliz Lab 是用 Astro 6 和 TypeScript 写的个人博客，主题为 Fuyukawa 
 
 主站有樱花雨、阅读进度、返回顶部、音乐播放器和页面快捷菜单。自动播放仍受浏览器策略限制。
 
-仓库只保留 Fuyukawa Kagari 一个主题。`/themes/fuyukawa-kagari/` 下的页面是历史兼容路由：使用主站 canonical，标记 `noindex,follow`，不进 sitemap，也不进 Pagefind。其余历史重定向写在 `astro.config.mjs`。
+仓库只保留 Fuyukawa Kagari 一个主题。旧 `/themes/fuyukawa-kagari/` 页面路径通过 `public/_redirects` 做 `301` 永久重定向回主站，不再构建重复页面；其余历史重定向写在 `astro.config.mjs`。
 
-`/api/send` 只接受同源 `POST`，请求体上限 16 MiB，服务端不配置也不保存 API Key。`public/_routes.json` 只放行 `/api/rum` 和 `/api/send`，普通页面和静态资源不经过 Function。
+`/api/send` 只接受同源 `POST`，请求体上限 16 MiB，服务端不配置也不保存 API Key。`public/_routes.json` 只放行 `/api/rum`、`/api/send` 和 `/api/message`，普通页面和静态资源不经过 Function。
 
 ## 快速开始
 
@@ -62,7 +63,7 @@ npm run dev
 | `npm run build` | 生成资源、静态构建、Pagefind 索引及全部构建后检查 |
 | `npm run verify` | 发布门禁：类型检查 → 测试 → 完整构建 |
 | `npm run preview` | 预览 `dist/`（不含 Functions / D1） |
-| `npm run generate:assets` | 读取 `public/themes/fuyukawa-kagari/music/` 并只重写 `manifest.json` |
+| `npm run generate:assets` | 若本地存在音频则重写 `manifest.json`；托管在 R2 且本地无音频时保留远程清单 |
 | `npm run prepare:covers` | 生成响应式封面与映射 |
 | `npm run optimize:images` | 扫描 `public/` 图片生成 WebP（不在默认构建链内） |
 
@@ -80,7 +81,7 @@ npm run dev
 | 漫画分层素材与响应式映射 | `src/themes/fuyukawa-kagari/data/mangaArt.ts` |
 | 内容集合与 frontmatter schema | `src/content.config.ts` |
 | canonical origin、重定向、sitemap、Markdown、Pagefind | `astro.config.mjs` |
-| 缓存、Functions 路由、爬虫入口 | `public/_headers`、`public/_routes.json`、`public/robots.txt` |
+| 缓存、安全头、重定向、Functions 路由、爬虫入口 | `public/_headers`、`public/_redirects`、`public/_routes.json`、`public/robots.txt` |
 | RUM 本地 / 云端目标 | `config/rum.local.json`、`config/rum.cloud.json` |
 
 改导航或域名时，同步核对 canonical、sitemap、robots、项目数据和内部链接。
@@ -123,7 +124,7 @@ draft: false
 - **封面**：放 `public/blog-covers/`，`cover` 写 `/blog-covers/...`。`prepare:covers` 为 `cover-数字.webp` 生成 `responsive/` 下带哈希的派生图和 `src/core/content/responsive-covers.json`，`build` 会自动执行。
 - **主题图片**：放 `public/themes/fuyukawa-kagari/assets/`，由 `assets.ts` 或 `mangaArt.ts` 引用。
 - **`prune:media`**：只从 `dist/` 排除 `scripts/lib/media-publish-policy.mjs` 列出的文件，不删除源素材。
-- **音乐**：文件放在 `public/themes/fuyukawa-kagari/music/`。`generate:assets` 只按文件名排序重写 `manifest.json`（`.mp3`、`.flac`、`.wav`、`.ogg`、`.m4a`）。不要只手改清单。删歌时删除该目录中的音频，再运行 `generate:assets`。
+- **音乐**：音频文件托管在 Cloudflare R2（`https://media.felizx.com/media/`），播放清单由 `public/themes/fuyukawa-kagari/music/manifest.json` 维护。本地目录无音频文件时，`generate:assets` 会保留现有的 `https://` 远程清单；若本地放入音频文件，则按文件名扫描生成本地清单。
 
 ## 构建与部署
 
@@ -148,9 +149,9 @@ verify
 - 页面是 Astro `output: "static"`。仓库没有 Vercel、EdgeOne 或 GitHub Pages 的发布配置。
 - `RUM_DB`、`RUM_ENVIRONMENT` 需在 Pages 对应环境单独绑定；生产与预览使用不同的物理数据库。
 
-### 缓存
+### 缓存与安全头
 
-`public/_headers` 随构建复制到 `dist/`：HTML 默认 `max-age=0, must-revalidate`；`/_astro/*`、通用 WebP、WOFF2 为一年 `immutable`；固定文件名的主题素材改为重新验证。替换长期缓存的资源时请换文件名或 URL。本地构建通过不代表线上已更新。
+`public/_headers` 随构建复制到 `dist/`：全站附加基础安全响应头（`X-Content-Type-Options`、`Referrer-Policy`、`X-Frame-Options`、`Permissions-Policy`）；HTML 默认 `max-age=0, must-revalidate`；`/_astro/*`、通用 WebP、WOFF2 为一年 `immutable`；固定文件名的主题素材改为重新验证。替换长期缓存的资源时请换文件名或 URL。本地构建通过不代表线上已更新。
 
 ## 真实体验测量（RUM）
 
@@ -170,20 +171,20 @@ verify
 ```text
 src/
 ├── content/          blog / risc-v-notes / ctf-notes / project-docs
-├── core/             共享内容、数据、canonical 支持、web-vitals
-├── pages/            主站、章节、项目及历史兼容路由
+├── core/             共享内容、数据、RSS、canonical 支持、web-vitals
+├── pages/            主站、章节、项目、留言与 RSS 路由
 ├── themes/fuyukawa-kagari/   页面、布局、组件、运行时模块、样式、主题测试
 ├── lib/site.ts       站点与导航配置
 └── content.config.ts 内容集合 schema
 
-public/               静态资源与 Pages 规则（blog-covers、blog-assets、blog-content、demos、themes）
-public/themes/fuyukawa-kagari/music/  音乐文件；generate:assets 只重写 manifest.json
+public/               静态资源与 Pages 规则（_headers、_redirects、_routes.json、blog-covers、blog-assets、themes）
+public/themes/fuyukawa-kagari/music/  音乐清单 manifest.json（音频托管于 R2）
 scripts/              构建、资源、校验与 RUM 管理脚本
-functions/api/        Pages Functions（rum.ts、send.ts）
-server/               RUM 校验与存储、Resend 转发
+functions/api/        Pages Functions（rum.ts、send.ts、message.ts）
+server/               RUM 校验与存储、Resend 转发、留言与通用 HTTP/限流校验
 migrations/rum/       D1 增量迁移
 config/               RUM 本地 / 云端目标
-.github/workflows/    RUM 保留期清理
+.github/workflows/    PR/Push 验证门禁（verify.yml）与 RUM 保留期清理（rum-retention.yml）
 tests/                仓库级回归与可选端到端验收
 docs/                 测量文档
 ```
@@ -193,7 +194,7 @@ docs/                 测量文档
 ## 维护文档
 
 - [真实体验测量](docs/real-experience-measurement.md)
-- [项目开发记录](DEVELOPMENT_NOTES.md)：目录职责、不变量和发布门禁。更早的长篇记录在 [docs/archive/DEVELOPMENT_NOTES.legacy.md](docs/archive/DEVELOPMENT_NOTES.legacy.md)，不代表当前行为
+- [项目开发记录](DEVELOPMENT_NOTES.md)：目录职责、不变量和发布门禁
 - [主题开发记录](src/themes/fuyukawa-kagari/DEVELOPMENT_NOTES.md)
 - [第三方素材说明](THIRD_PARTY_ASSETS.md)
 
