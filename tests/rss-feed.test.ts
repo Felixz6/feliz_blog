@@ -26,6 +26,7 @@ test("renderRssFeed outputs valid RSS 2.0 with escaped XML and encoded non-ASCII
   });
 
   assert.ok(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>'));
+  assert.match(xml, /<\?xml-stylesheet type="text\/xsl" href="\/rss\.xsl"\?>/);
   assert.match(xml, /<title>Feliz Lab &amp; Notes<\/title>/);
   assert.match(xml, /<description>Web &lt;Security&gt; &amp; &quot;CTF&quot;<\/description>/);
   assert.match(xml, /<atom:link href="https:\/\/felizx\.com\/rss\.xml" rel="self" type="application\/rss\+xml" \/>/);
@@ -39,4 +40,6 @@ test("renderRssFeed outputs valid RSS 2.0 with escaped XML and encoded non-ASCII
 test("BaseLayout advertises the RSS feed in document head", async () => {
   const layout = await readFile(new URL("../src/themes/fuyukawa-kagari/layouts/BaseLayout.astro", import.meta.url), "utf8");
   assert.match(layout, /<link rel="alternate" type="application\/rss\+xml"[^>]+rss\.xml/);
+  const xsl = await readFile(new URL("../public/rss.xsl", import.meta.url), "utf8");
+  assert.match(xsl, /<xsl:stylesheet version="1\.0"/);
 });
