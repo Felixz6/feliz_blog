@@ -456,3 +456,8 @@ body[data-fuyukawa] .article-pager-spacer { display: block; }
 @media print {
   body[data-fuyukawa] .article-pager { display: none !important; }
 }
+body[data-fuyukawa] .prose .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 4px;
+}

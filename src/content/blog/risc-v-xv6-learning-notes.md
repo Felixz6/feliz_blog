@@ -1,36 +1,29 @@
 ---
-title: "RISC-V 学习笔记：从机器指令到 xv6"
+title: "RISC-V 与计算机组成核心复习笔记（CS 61C）"
 slug: risc-v-xv6-learning-notes
-description: "从二进制与计算机组成出发，循序理解 RISC-V 指令、工具链与 xv6 内核；13 篇笔记串成一条从硬件模型到操作系统源码的学习路线。"
+description: "整理自 UC Berkeley CS 61C 的计算机组成与 RISC-V 核心复习笔记：5 章系统覆盖数据表示与浮点数、RV32I 指令编码与 CALL、数字逻辑与单周期 CPU、流水线冒险与并行计算、Cache 与虚拟内存。"
 pubDate: 2026-09-23
-updatedDate: 2026-09-23T17:01:00+08:00
+updatedDate: 2026-12-05T22:25:00+08:00
 cover: "/blog-covers/cover-11.webp"
-tags: ["RISC-V","xv6","计算机组成","学习路线"]
+tags: ["RISC-V", "CS61C", "计算机组成", "体系结构", "学习路线"]
 category: "tech"
 ---
 
-从数字表示、硬件组成到 RISC-V 汇编与 xv6 内核，这组笔记按“先建立模型，再看代码”的顺序整理。每章都包含核心结论、学习目标和可跟着源码或实验验证的内容。
+这套笔记系统整理自 UC Berkeley **CS 61C（Great Ideas in Computer Architecture）** 课程讲义，按“数据表示 → 指令集与 CALL → 数字逻辑与单周期 CPU → 流水线与并行 → 高速缓存与虚拟内存”五章展开，包含完整公式推导、电路/数据通路图示、例题演练与自测题。
 
-## 学习路线
+## 章节总览
 
-| 阶段 | 内容 | 读完后能做什么 |
-|---|---|---|
-| 01 · 入门 | [基础知识](/risc-v-notes/risc-v-00-basics/) → [计算机组成](/risc-v-notes/risc-v-01-computer-organization/) → [二进制与补码](/risc-v-notes/risc-v-02-binary-and-twos-complement/) | 解释程序如何变成机器指令、数据如何表示 |
-| 02 · ISA | [寄存器](/risc-v-notes/risc-v-03-registers/) → [指令详解](/risc-v-notes/risc-v-04-instruction-reference/) → [汇编实验](/risc-v-notes/risc-v-05-assembly-lab/) | 阅读并调试简单汇编 |
-| 03 · 工具链 | [GCC 与 QEMU](/risc-v-notes/risc-v-06-gcc-and-qemu/) | 编译、反汇编、运行和调试目标程序 |
-| 04 · 操作系统 | [xv6 总览](/risc-v-notes/risc-v-07-xv6-source-tour/) → [启动](/risc-v-notes/risc-v-08-xv6-boot/) → [进程](/risc-v-notes/risc-v-09-xv6-process-management/) → [虚拟内存](/risc-v-notes/risc-v-10-xv6-virtual-memory/) → [系统调用与 Trap](/risc-v-notes/risc-v-11-xv6-syscalls-and-traps/) → [文件系统](/risc-v-notes/risc-v-12-xv6-filesystem/) | 沿着 xv6 源码追踪一次完整的内核路径 |
+| 序号 | 章节 | 核心考点 |
+| :---: | :--- | :--- |
+| 01 | [数据表示与浮点数](/risc-v-notes/cs61c-01-data-representation-and-floating-point/) | 进制转换、无符号/原码/反码/补码/偏置编码与溢出、IEEE 754 单双精度与非规格化数/舍入/特殊值、大小端字节序、内存对齐、IEC 二进制前缀 |
+| 02 | [RISC-V 指令集、编码与 CALL](/risc-v-notes/cs61c-02-riscv-isa-encoding-and-call/) | RV32I 寄存器与调用约定、算术/逻辑/移位/Load-Store/分支循环、栈帧与递归、R/I/S/B/U/J 逐位编码与 PC 相对寻址、CALL 编译汇编链接加载、RV32I 速查表 |
+| 03 | [数字逻辑与单周期 CPU](/risc-v-notes/cs61c-03-digital-logic-and-single-cycle-cpu/) | 逻辑门与布尔代数化简、触发器与时序约束（$t_{\text{clk-to-q}}/t_{\text{setup}}/t_{\text{hold}}$、最大频率计算）、FSM、MUX/加减法器/ALU、单周期 CPU 五阶段数据通路、控制信号真值表与关键路径 |
+| 04 | [流水线、冒险与并行性能](/risc-v-notes/cs61c-04-pipelining-hazards-and-parallelism/) | Iron Law 与能耗公式、五级流水线、结构/数据/控制冒险（转发、Load-Use 气泡、重排、分支预测与清空）、Amdahl 定律、Flynn 分类与 SIMD、多线程/OpenMP、数据竞争/Cache 一致性（MESI/伪共享）/原子锁（`amoswap`/`lr`-`sc`） |
+| 05 | [高速缓存与虚拟内存](/risc-v-notes/cs61c-05-caches-and-virtual-memory/) | 存储层次与局部性、AMAT 与多级 Cache/CPI 计算、TIO 划分与直接映射/组相联/全相联追踪、写/替换策略、3C 缺失与分块优化、虚拟内存/页表/TLB/缺页异常及 8 种完整访存组合分析 |
 
 ## 怎么使用
 
-1. 顺序阅读；每章先看“核心结论”，再看示例和表格。
-2. 把汇编例子放进自己的实验环境，使用反汇编和 GDB 验证，而不只背指令名称。
-3. xv6 的实现细节会随课程分支变化。本文以 MIT 的 RISC-V xv6 及其配套教材为参照；遇到差异时，以手头 checkout 的源码为准。
+1. 建议按 01 → 05 顺序通读，先建立数据与指令的底层模型，再过渡到硬件数据通路、流水线与存储层次。
+2. 每章都保留了公式推导与典型计算例题（如 IEEE 754 编码、时序关键路径、流水线转发与气泡、AMAT 与 TLB/Cache 访存追踪），可配合右侧章节目录按考点快速跳转复习。
 
-## 参考资料
-
-- [RISC-V 官方规格书库](https://docs.riscv.org/reference/home/index.html)：非特权指令集、特权架构及扩展的规范入口。
-- [MIT xv6 RISC-V 教材](https://mit-pdos.github.io/xv6-riscv-book/)：按主题解释操作系统概念，并链接到源码。
-- [MIT xv6-riscv 源码](https://github.com/mit-pdos/xv6-riscv)：将教材中的概念映射到实际实现。
-
-
-[从第一章开始：RISC-V 基础知识 →](/risc-v-notes/risc-v-00-basics/)
+[从第一章开始：01 · 数据表示与浮点数 →](/risc-v-notes/cs61c-01-data-representation-and-floating-point/)

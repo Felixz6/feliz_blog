@@ -5,6 +5,8 @@ import icon from "astro-icon";
 import rehypeSlug from "rehype-slug";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypeExpressiveCode from "rehype-expressive-code";
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
 import { pagefindIntegration } from "./scripts/lib/pagefind-integration.mjs";
 import expressiveCodeDomCopyPlugin from "./src/core/expressive-code-dom-copy-plugin.mjs";
 import rehypeRemoveExpressiveCodeCopyData from "./src/core/rehype-remove-expressive-code-copy-data.mjs";
@@ -117,6 +119,7 @@ export default defineConfig({
   markdown: {
     syntaxHighlight: false,
     gfm: true,
+    remarkPlugins: [remarkMath],
     rehypePlugins: [
       rehypeSlug,
       [
@@ -133,6 +136,7 @@ export default defineConfig({
           }
         }
       ],
+      rehypeKatex,
       // astro-expressive-code() 会再挂一次同一插件；后一次看到的 code 子节点已不是纯文本，所以不会嵌套框架或重复复制按钮。
       [rehypeExpressiveCode, expressiveCodeOptions],
       rehypeRemoveExpressiveCodeCopyData
