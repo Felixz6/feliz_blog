@@ -1,0 +1,29 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+Thumbs.db
+*.log
+__pycache__/
+*.pyc
+
+# Published tracks live under public/themes/fuyukawa-kagari/music/.
+/MUSIC/
+
+# Local agent scratch notes. Not part of the site.
+/.codex-artifacts/
+
+# Local source materials already copied/processed into public assets or content.
+/Profile.jpg
+!/public/themes/fuyukawa-kagari/assets/profile.jpg
+fuyukawa_kagari_static_2400x1700.png
+矮脚猪.png
+astrbot_plugin_dev_experience.md
+roleplay_persona_prompt_experience.md
+astrbot教学/
+技能/
+文章封面/
+
+# Local RUM D1 state and local-only secrets.
+.wrangler/
+.dev.vars*

@@ -1,0 +1,31 @@
+---
+import ArticleLayout from "../layouts/ArticleLayout.astro";
+
+type Props = import("astro/types").ComponentProps<typeof ArticleLayout>;
+
+const {
+  frontmatter,
+  headings,
+  archiveHref,
+  archiveLabel,
+  footerLabel,
+  wordCount,
+  readingMinutes,
+  prevPost,
+  nextPost
+} = Astro.props;
+---
+
+<ArticleLayout
+  frontmatter={frontmatter}
+  headings={headings}
+  archiveHref={archiveHref}
+  archiveLabel={archiveLabel}
+  footerLabel={footerLabel}
+  wordCount={wordCount}
+  readingMinutes={readingMinutes}
+  prevPost={prevPost}
+  nextPost={nextPost}
+>
+  <slot />
+</ArticleLayout>

@@ -1,0 +1,23 @@
+---
+import { render } from "astro:content";
+import { getPublishedPostPaths } from "@/core/content/blog";
+import ArticlePage from "@/themes/fuyukawa-kagari/pages/ArticlePage.astro";
+
+export async function getStaticPaths() {
+  return getPublishedPostPaths();
+}
+
+const { post, wordCount, readingMinutes, prevPost, nextPost } = Astro.props;
+const { Content, headings } = await render(post);
+---
+
+<ArticlePage
+  frontmatter={post.data}
+  headings={headings}
+  wordCount={wordCount}
+  readingMinutes={readingMinutes}
+  prevPost={prevPost}
+  nextPost={nextPost}
+>
+  <Content />
+</ArticlePage>

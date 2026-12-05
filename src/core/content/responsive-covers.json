@@ -1,0 +1,493 @@
+{
+  "/blog-covers/cover-01.webp": {
+    "width": 1400,
+    "height": 1980,
+    "hash": "c815abc0",
+    "opaque": true,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/blog-covers/responsive/cover-01-320-0f098a5d.webp",
+        "bytes": 30752
+      },
+      {
+        "width": 480,
+        "src": "/blog-covers/responsive/cover-01-480-0f098a5d.webp",
+        "bytes": 55952
+      },
+      {
+        "width": 640,
+        "src": "/blog-covers/responsive/cover-01-640-0f098a5d.webp",
+        "bytes": 84950
+      },
+      {
+        "width": 768,
+        "src": "/blog-covers/responsive/cover-01-768-0f098a5d.webp",
+        "bytes": 105470
+      }
+    ]
+  },
+  "/blog-covers/cover-02.webp": {
+    "width": 1145,
+    "height": 1800,
+    "hash": "f38ec5a8",
+    "opaque": true,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/blog-covers/responsive/cover-02-320-6d2e9a97.webp",
+        "bytes": 34730
+      },
+      {
+        "width": 480,
+        "src": "/blog-covers/responsive/cover-02-480-6d2e9a97.webp",
+        "bytes": 62522
+      },
+      {
+        "width": 640,
+        "src": "/blog-covers/responsive/cover-02-640-6d2e9a97.webp",
+        "bytes": 90392
+      },
+      {
+        "width": 768,
+        "src": "/blog-covers/responsive/cover-02-768-6d2e9a97.webp",
+        "bytes": 111314
+      }
+    ]
+  },
+  "/blog-covers/cover-03.webp": {
+    "width": 1400,
+    "height": 1980,
+    "hash": "01d0dd10",
+    "opaque": true,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/blog-covers/responsive/cover-03-320-f7bc1624.webp",
+        "bytes": 37776
+      },
+      {
+        "width": 480,
+        "src": "/blog-covers/responsive/cover-03-480-f7bc1624.webp",
+        "bytes": 70712
+      },
+      {
+        "width": 640,
+        "src": "/blog-covers/responsive/cover-03-640-f7bc1624.webp",
+        "bytes": 106732
+      },
+      {
+        "width": 768,
+        "src": "/blog-covers/responsive/cover-03-768-f7bc1624.webp",
+        "bytes": 137186
+      }
+    ]
+  },
+  "/blog-covers/cover-04.webp": {
+    "width": 1400,
+    "height": 1393,
+    "hash": "15586acb",
+    "opaque": false,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/blog-covers/responsive/cover-04-320-23ba54a2.webp",
+        "bytes": 22772
+      },
+      {
+        "width": 480,
+        "src": "/blog-covers/responsive/cover-04-480-23ba54a2.webp",
+        "bytes": 41000
+      },
+      {
+        "width": 640,
+        "src": "/blog-covers/responsive/cover-04-640-23ba54a2.webp",
+        "bytes": 59800
+      },
+      {
+        "width": 768,
+        "src": "/blog-covers/responsive/cover-04-768-23ba54a2.webp",
+        "bytes": 75718
+      }
+    ]
+  },
+  "/blog-covers/cover-06.webp": {
+    "width": 1319,
+    "height": 2000,
+    "hash": "9afe6236",
+    "opaque": true,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/blog-covers/responsive/cover-06-320-c6fc6e1d.webp",
+        "bytes": 44272
+      },
+      {
+        "width": 480,
+        "src": "/blog-covers/responsive/cover-06-480-c6fc6e1d.webp",
+        "bytes": 83410
+      },
+      {
+        "width": 640,
+        "src": "/blog-covers/responsive/cover-06-640-c6fc6e1d.webp",
+        "bytes": 131948
+      },
+      {
+        "width": 768,
+        "src": "/blog-covers/responsive/cover-06-768-c6fc6e1d.webp",
+        "bytes": 170624
+      }
+    ]
+  },
+  "/blog-covers/cover-07.webp": {
+    "width": 1400,
+    "height": 1867,
+    "hash": "957d669a",
+    "opaque": true,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/blog-covers/responsive/cover-07-320-80b99d42.webp",
+        "bytes": 19014
+      },
+      {
+        "width": 480,
+        "src": "/blog-covers/responsive/cover-07-480-80b99d42.webp",
+        "bytes": 33756
+      },
+      {
+        "width": 640,
+        "src": "/blog-covers/responsive/cover-07-640-80b99d42.webp",
+        "bytes": 50434
+      },
+      {
+        "width": 768,
+        "src": "/blog-covers/responsive/cover-07-768-80b99d42.webp",
+        "bytes": 62910
+      }
+    ]
+  },
+  "/blog-covers/cover-08.webp": {
+    "width": 1400,
+    "height": 1472,
+    "hash": "f353c6b2",
+    "opaque": true,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/blog-covers/responsive/cover-08-320-84475b29.webp",
+        "bytes": 25198
+      },
+      {
+        "width": 480,
+        "src": "/blog-covers/responsive/cover-08-480-84475b29.webp",
+        "bytes": 46276
+      },
+      {
+        "width": 640,
+        "src": "/blog-covers/responsive/cover-08-640-84475b29.webp",
+        "bytes": 70912
+      },
+      {
+        "width": 768,
+        "src": "/blog-covers/responsive/cover-08-768-84475b29.webp",
+        "bytes": 92406
+      }
+    ]
+  },
+  "/blog-covers/cover-09.webp": {
+    "width": 1400,
+    "height": 1977,
+    "hash": "64af346c",
+    "opaque": true,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/blog-covers/responsive/cover-09-320-3ab02fff.webp",
+        "bytes": 22898
+      },
+      {
+        "width": 480,
+        "src": "/blog-covers/responsive/cover-09-480-3ab02fff.webp",
+        "bytes": 40732
+      },
+      {
+        "width": 640,
+        "src": "/blog-covers/responsive/cover-09-640-3ab02fff.webp",
+        "bytes": 61590
+      },
+      {
+        "width": 768,
+        "src": "/blog-covers/responsive/cover-09-768-3ab02fff.webp",
+        "bytes": 78706
+      }
+    ]
+  },
+  "/blog-covers/cover-10.webp": {
+    "width": 1400,
+    "height": 1892,
+    "hash": "1e78f9d5",
+    "opaque": true,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/blog-covers/responsive/cover-10-320-5488d0ad.webp",
+        "bytes": 18418
+      },
+      {
+        "width": 480,
+        "src": "/blog-covers/responsive/cover-10-480-5488d0ad.webp",
+        "bytes": 33482
+      },
+      {
+        "width": 640,
+        "src": "/blog-covers/responsive/cover-10-640-5488d0ad.webp",
+        "bytes": 50686
+      },
+      {
+        "width": 768,
+        "src": "/blog-covers/responsive/cover-10-768-5488d0ad.webp",
+        "bytes": 63892
+      }
+    ]
+  },
+  "/blog-covers/cover-11.webp": {
+    "width": 1003,
+    "height": 1416,
+    "hash": "03e60f8c",
+    "opaque": true,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/blog-covers/responsive/cover-11-320-26ab6059.webp",
+        "bytes": 35780
+      },
+      {
+        "width": 480,
+        "src": "/blog-covers/responsive/cover-11-480-26ab6059.webp",
+        "bytes": 62842
+      },
+      {
+        "width": 640,
+        "src": "/blog-covers/responsive/cover-11-640-26ab6059.webp",
+        "bytes": 92336
+      },
+      {
+        "width": 768,
+        "src": "/blog-covers/responsive/cover-11-768-26ab6059.webp",
+        "bytes": 115024
+      }
+    ]
+  },
+  "/blog-covers/cover-13.webp": {
+    "width": 1080,
+    "height": 1392,
+    "hash": "038bad2b",
+    "opaque": true,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/blog-covers/responsive/cover-13-320-038bad2b.webp",
+        "bytes": 51236
+      },
+      {
+        "width": 640,
+        "src": "/blog-covers/responsive/cover-13-640-038bad2b.webp",
+        "bytes": 145410
+      }
+    ]
+  },
+  "/blog-covers/cover-14.webp": {
+    "width": 850,
+    "height": 1126,
+    "hash": "2a4005f2",
+    "opaque": true,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/blog-covers/responsive/cover-14-320-2a4005f2.webp",
+        "bytes": 38446
+      }
+    ]
+  },
+  "/blog-covers/cover-15.webp": {
+    "width": 1400,
+    "height": 1782,
+    "hash": "a3e074f2",
+    "opaque": true,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/blog-covers/responsive/cover-15-320-a3e074f2.webp",
+        "bytes": 33614
+      },
+      {
+        "width": 640,
+        "src": "/blog-covers/responsive/cover-15-640-a3e074f2.webp",
+        "bytes": 90604
+      }
+    ]
+  },
+  "/blog-covers/cover-16.webp": {
+    "width": 1268,
+    "height": 1920,
+    "hash": "e27a9e9c",
+    "opaque": true,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/blog-covers/responsive/cover-16-320-e27a9e9c.webp",
+        "bytes": 53330
+      },
+      {
+        "width": 640,
+        "src": "/blog-covers/responsive/cover-16-640-e27a9e9c.webp",
+        "bytes": 144632
+      }
+    ]
+  },
+  "/blog-covers/cover-17.webp": {
+    "width": 800,
+    "height": 1130,
+    "hash": "a2b6ad73",
+    "opaque": true,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/blog-covers/responsive/cover-17-320-4e39f3d2.webp",
+        "bytes": 22234
+      },
+      {
+        "width": 480,
+        "src": "/blog-covers/responsive/cover-17-480-4e39f3d2.webp",
+        "bytes": 39650
+      },
+      {
+        "width": 640,
+        "src": "/blog-covers/responsive/cover-17-640-4e39f3d2.webp",
+        "bytes": 56052
+      },
+      {
+        "width": 768,
+        "src": "/blog-covers/responsive/cover-17-768-4e39f3d2.webp",
+        "bytes": 71372
+      }
+    ]
+  },
+  "/blog-covers/cover-18.webp": {
+    "width": 1400,
+    "height": 1707,
+    "hash": "47669780",
+    "opaque": true,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/blog-covers/responsive/cover-18-320-47669780.webp",
+        "bytes": 44026
+      },
+      {
+        "width": 640,
+        "src": "/blog-covers/responsive/cover-18-640-47669780.webp",
+        "bytes": 120170
+      }
+    ]
+  },
+  "/blog-covers/cover-19.webp": {
+    "width": 1400,
+    "height": 1905,
+    "hash": "d2481886",
+    "opaque": true,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/blog-covers/responsive/cover-19-320-d2481886.webp",
+        "bytes": 41088
+      },
+      {
+        "width": 640,
+        "src": "/blog-covers/responsive/cover-19-640-d2481886.webp",
+        "bytes": 123744
+      }
+    ]
+  },
+  "/blog-covers/cover-20.webp": {
+    "width": 839,
+    "height": 1200,
+    "hash": "2e4f35dc",
+    "opaque": true,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/blog-covers/responsive/cover-20-320-2e4f35dc.webp",
+        "bytes": 51436
+      }
+    ]
+  },
+  "/blog-covers/cover-21.webp": {
+    "width": 1145,
+    "height": 1920,
+    "hash": "be63817d",
+    "opaque": true,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/blog-covers/responsive/cover-21-320-be63817d.webp",
+        "bytes": 57842
+      },
+      {
+        "width": 640,
+        "src": "/blog-covers/responsive/cover-21-640-be63817d.webp",
+        "bytes": 159154
+      }
+    ]
+  },
+  "/blog-covers/cover-22.webp": {
+    "width": 1190,
+    "height": 1920,
+    "hash": "c423fe7e",
+    "opaque": true,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/blog-covers/responsive/cover-22-320-c423fe7e.webp",
+        "bytes": 53614
+      },
+      {
+        "width": 640,
+        "src": "/blog-covers/responsive/cover-22-640-c423fe7e.webp",
+        "bytes": 148186
+      }
+    ]
+  },
+  "/blog-covers/cover-23.webp": {
+    "width": 1374,
+    "height": 1704,
+    "hash": "4fa36d5a",
+    "opaque": true,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/blog-covers/responsive/cover-23-320-4fa36d5a.webp",
+        "bytes": 49930
+      },
+      {
+        "width": 640,
+        "src": "/blog-covers/responsive/cover-23-640-4fa36d5a.webp",
+        "bytes": 132098
+      }
+    ]
+  },
+  "/blog-covers/cover-24.webp": {
+    "width": 600,
+    "height": 848,
+    "hash": "756d4d70",
+    "opaque": true,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/blog-covers/responsive/cover-24-320-756d4d70.webp",
+        "bytes": 74906
+      }
+    ]
+  }
+}

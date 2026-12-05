@@ -1,0 +1,343 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { Icon } from "astro-icon/components";
+import { projectEntries, projectTechLines } from "@/core/data/projects";
+import MangaArt from "../components/MangaArt.astro";
+import { site } from "@/lib/site";
+
+const techIcons = {
+  "web-security": "tabler:shield-lock",
+  ctf: "tabler:flag-3",
+  "open-source": "simple-icons:github"
+} as const;
+const techLines = projectTechLines.map((item) => ({ ...item, icon: techIcons[item.key] }));
+const projectPresentation = {
+  "security-research": { icon: "tabler:shield-lock", accent: "blue" },
+  "ctf-notes": { icon: "tabler:flag-3", accent: "pink" },
+  "whuctf-lapsa-writeup": { icon: "tabler:flag-3", accent: "pink" },
+  "recon-tools": { icon: "tabler:shield-lock", accent: "blue" },
+  "open-source-eisland-lite": { icon: "simple-icons:github", accent: "mint" },
+  "open-source-rime-sukura": { icon: "simple-icons:github", accent: "mint" },
+  "open-source-adsdk-agent": { icon: "simple-icons:github", accent: "mint" },
+  "open-source-mobile-vscode": { icon: "simple-icons:github", accent: "mint" }
+} as const;
+const projectCards = projectEntries.map((project) => {
+  const href = "href" in project ? project.href : undefined;
+  return {
+    ...project,
+    ...projectPresentation[project.id],
+    href,
+    linkLabel: "linkLabel" in project ? project.linkLabel : undefined,
+    isExternal: href?.startsWith("https://") ?? false
+  };
+});
+
+---
+
+<BaseLayout title={`Projects | ${site.name}`} description={site.description}>
+  <section class="works-shell" aria-labelledby="works-title">
+    <div class="works-hero">
+      <div>
+        <p class="section-kicker">02 / The atelier</p>
+        <h1 id="works-title">灵感工坊<span class="page-title-en">Projects</span></h1>
+        <p>
+          从一个小念头开始，让喜欢的技术慢慢长成作品。这里收着正在做的实验，也留着下一次继续的线索。
+        </p>
+      </div>
+      <div class="workshop-scene" aria-hidden="true">
+        <MangaArt image="workshop-strip" class="workshop-panel" eager />
+        <MangaArt image="haruto-gift" class="workshop-character" eager />
+        <span class="manga-handwritten">Made of little ideas.</span>
+      </div>
+    </div>
+
+    <div class="works-filter" data-works-filter role="group" aria-label="Project filters">
+      <button type="button" class="is-active" data-filter="all" aria-pressed="true">全部</button>
+      {techLines.map((item) => (
+        <button type="button" data-filter={item.key} aria-pressed="false">
+          <Icon name={item.icon} aria-hidden="true" />
+          {item.label}
+        </button>
+      ))}
+    </div>
+
+    <section class="works-grid" aria-label="Project cards">
+      {projectCards.map((project, index) => (
+        <article class={`works-card works-card--${project.accent}`} data-project-line={project.line}>
+          <span class="works-page-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+          <div class="works-card-head">
+            <span class="works-card-icon" aria-hidden="true">
+              <Icon name={project.icon} />
+            </span>
+            <div>
+              <p>{project.type}</p>
+              <h2>{project.title}</h2>
+            </div>
+          </div>
+          <p class="works-card-summary">{project.summary}</p>
+          <div class="works-card-tags">
+            {project.details.map((detail) => (
+              <span>{detail}</span>
+            ))}
+          </div>
+          {project.href && (
+            <a
+              class="works-card-read"
+              href={project.href}
+              target={project.isExternal ? "_blank" : undefined}
+              rel={project.isExternal ? "noopener noreferrer" : undefined}
+              aria-label={project.isExternal ? `${project.title} GitHub 仓库：${project.href}` : undefined}
+            >
+              {project.linkLabel ?? "阅读完整 Writeup"}
+              <Icon name={project.isExternal ? "tabler:external-link" : "tabler:arrow-right"} aria-hidden="true" />
+            </a>
+          )}
+          {"status" in project && project.status && (
+            <div class="works-card-status">
+              <strong>{project.status}</strong>
+            </div>
+          )}
+          {index === 0 && <MangaArt image="kagari-thinking" class="works-card-companion" />}
+        </article>
+      ))}
+    </section>
+
+  </section>
+
+  <script is:inline data-astro-rerun>
+    (() => {
+    const filterRoot = document.querySelector("[data-works-filter]");
+    const filterButtons = filterRoot ? Array.from(filterRoot.querySelectorAll("button")) : [];
+    const cards = Array.from(document.querySelectorAll("[data-project-line]"));
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const filter = button.dataset.filter || "all";
+
+        filterButtons.forEach((item) => {
+          item.classList.toggle("is-active", item === button);
+          item.setAttribute("aria-pressed", String(item === button));
+        });
+        cards.forEach((card) => {
+          const isMatch = filter === "all" || card.dataset.projectLine === filter;
+          card.classList.toggle("is-dimmed", !isMatch);
+          card.hidden = !isMatch;
+        });
+      });
+    });
+
+    })();
+  </script>
+
+  <style>
+    .works-shell {
+      margin: 0 auto;
+      display: grid;
+    }
+
+    .works-hero {
+      position: relative;
+      isolation: isolate;
+      overflow: visible;
+    }
+
+    .works-filter {
+      position: relative;
+      isolation: isolate;
+      overflow: visible;
+      -webkit-backdrop-filter: blur(2px) saturate(1.03);
+    }
+
+    .works-card,
+.works-card {
+      position: relative;
+      isolation: isolate;
+      overflow: visible;
+      border-radius: 8px;
+      -webkit-backdrop-filter: blur(2px) saturate(1.03);
+    }
+
+    .works-hero {
+      display: grid;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .works-hero h1 {
+      color: var(--ink);
+      letter-spacing: 0;
+    }
+
+    .works-hero p:not(.section-kicker) {
+      line-height: 1.9;
+    }
+
+    .works-hero-orbit {
+      position: relative;
+      justify-self: center;
+    }
+
+    .works-hero-orbit span {
+      display: grid;
+      place-items: center;
+    }
+
+    .works-hero-orbit span:nth-child(1) { top: -4px; left: 68px; }
+    .works-hero-orbit span:nth-child(2) { top: 68px; right: -4px; color: #e2762d; }
+    .works-hero-orbit span:nth-child(3) { bottom: -4px; left: 68px; color: #fffaf1; background: #31425f; }
+    .works-hero-orbit span:nth-child(4) { top: 68px; left: -4px; color: #c85278; }
+
+    .works-hero-orbit svg,
+    .works-card-icon svg {
+      width: 1.35em;
+      height: 1.35em;
+    }
+
+    .works-filter {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .works-filter button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      color: var(--ink);
+      font: inherit;
+      cursor: pointer;
+      transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
+    }
+
+    .works-filter button:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--paper-shadow);
+    }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .works-card {
+      display: grid;
+      align-content: start;
+      transition: transform 180ms ease, opacity 180ms ease, box-shadow 180ms ease;
+    }
+
+    .works-card.is-dimmed {
+      opacity: 0.38;
+      transform: scale(0.98);
+    }
+
+    .works-card-head {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .works-card-icon {
+      display: grid;
+      flex: 0 0 auto;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      color: var(--ink);
+      background: var(--blue-soft);
+      border-radius: 8px;
+    }
+
+    .works-card--orange .works-card-icon { color: #e2762d; background: #ffe8cf; }
+    .works-card--ink .works-card-icon { color: #fffaf1; background: #31425f; }
+    .works-card--pink .works-card-icon { color: #c85278; background: var(--pink-soft); }
+    .works-card--mint .works-card-icon { color: #3c8067; background: rgba(184, 219, 201, 0.58); }
+    .works-card--lavender .works-card-icon { color: #6d63a8; background: rgba(201, 194, 238, 0.52); }
+
+    .works-card-head p {
+      margin: 0;
+      font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+      font-weight: 850;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .works-card h2 {
+      margin: 4px 0 0;
+      color: var(--ink);
+      line-height: 1.32;
+      letter-spacing: 0;
+    }
+
+    .works-card-summary {
+      margin: 0;
+      color: var(--ink-soft);
+      line-height: 1.78;
+    }
+
+    .works-card-tags {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .works-card-tags span {
+      font-weight: 800;
+    }
+
+    .works-card-read {
+      display: inline-flex;
+      align-items: center;
+      justify-self: start;
+      gap: 8px;
+      margin-top: 8px;
+      padding: 8px 13px;
+      color: var(--accent);
+      background: var(--paper-soft);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .works-card-read:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--paper-shadow);
+    }
+
+    .works-card-read svg {
+      width: 1.1em;
+      height: 1.1em;
+    }
+
+    .works-card-status {
+      display: grid;
+      gap: 6px;
+      align-self: end;
+      margin-top: auto;
+    }
+
+    .works-card-status strong {
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    @media (max-width: 1080px) {
+      .works-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .works-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .works-hero-orbit {
+        justify-self: start;
+      }
+    }
+  </style>
+</BaseLayout>

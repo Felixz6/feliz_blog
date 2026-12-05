@@ -1,0 +1,12 @@
+# Redirect only legacy theme-prefixed page routes; never match /themes/fuyukawa-kagari/assets/* or /music/*.
+/themes/fuyukawa-kagari / 301
+/themes/fuyukawa-kagari/ / 301
+/themes/fuyukawa-kagari/about /about/ 301
+/themes/fuyukawa-kagari/about/ /about/ 301
+/themes/fuyukawa-kagari/projects /projects/ 301
+/themes/fuyukawa-kagari/projects/ /projects/ 301
+/themes/fuyukawa-kagari/blog /blog/ 301
+/themes/fuyukawa-kagari/blog/ /blog/ 301
+/themes/fuyukawa-kagari/blog/* /blog/:splat 301
+/themes/fuyukawa-kagari/404 /404 301
+/themes/fuyukawa-kagari/404/ /404 301
