@@ -35,7 +35,7 @@ test("built pages request MangaRuntime exactly where its interaction roots exist
     ["blog/index.html", ["data-manga-archive"]],
     ["about/index.html", ["data-manga-album"]],
     ["projects/index.html", []],
-    ["blog/anime-tech-notes/index.html", ["data-article-shell"]],
+    ["blog/scientist-two-paper-notes/index.html", ["data-article-shell"]],
     ["projects/ctf-notes/index.html", []],
     ["projects/ctf-notes/ssrf/index.html", ["data-article-shell"]],
     ["projects/src-skill/docs/deployment/index.html", ["data-article-shell"]]
