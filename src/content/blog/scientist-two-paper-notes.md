@@ -1,7 +1,7 @@
 ---
 title: "拆解 Google ScientistTwo：当 AI 开始独立跑消融、写 Rebuttal 甚至推翻自己的理论"
 slug: "scientist-two-paper-notes"
-description: "Google Cloud AI Research 71 页长文 ScientistTwo（arXiv:2609.19644）精读笔记：六阶段 Critic-Refine 闭环、形式化公式、107 篇顶会基准实测、与 AutoSOTA 的机制对比，以及 DynaSpec-RAG 与 Procrustes-DS 两个真实案例。"
+description: "Google Cloud AI Research 与滑铁卢大学 71 页长文 ScientistTwo（arXiv:2609.19644）精读笔记：六阶段 Critic-Refine 闭环、形式化公式、107 篇顶会基准实测、与 AutoSOTA 的机制对比，以及 Procrustes-DS 与 DynaSpec-RAG 两个真实案例。"
 pubDate: 2026-12-18
 updatedDate: 2026-12-18
 cover: "/blog-covers/cover-10.webp"
@@ -61,7 +61,7 @@ $$h, \mathcal{E}_h, C_h, d_h, r_h = A_{\text{Coder}}(G, h) \tag{2}$$
 
 ### 3. 基于历史轨迹的想法演化与筛选
 
-第 $k=0$ 轮跑完前 $N_0$ 个种子后，得到初始执行轨迹 $\mathcal{R}_0 = \{(h, \mathcal{E}_h, C_h, d_h, r_h) \mid h \in \mathcal{H}_0\}$。从第 $k \ge 1$ 轮开始，系统汇总此前所有轨迹 $\mathcal{R}_{<k} = \bigcup_{i=0}^{k-1} \mathcal{R}_i$，由 `Idea Evolver`（$A_{\text{Evolve}}$）同时读取成功结果（$d_h = \text{Good}$）和失败日志（$d_h = \text{Bad}$），提出 $N_k$ 个演化想法 $\mathcal{I}_k$。
+第 $k=0$ 轮跑完前 $N_0$ 个种子后，得到初始执行轨迹 $\mathcal{R}_0 = \{(h, \mathcal{E}_h, C_h, d_h, r_h) \mid h \in \{h_0, \dots, h_{N_0-1}\}\}$。从第 $k \ge 1$ 轮开始，系统汇总此前所有轨迹 $\mathcal{R}_{<k} = \bigcup_{i=0}^{k-1} \mathcal{R}_i$，由 `Idea Evolver`（$A_{\text{Evolve}}$）同时读取成功结果（$d_h = \text{Good}$）和失败日志（$d_h = \text{Bad}$），提出 $N_k$ 个演化想法 $\mathcal{I}_k$。
 
 只靠演化容易卡在早期几个种子的局部最优里，所以每轮还会从 $\mathcal{H}_0$ 按新颖性降序补充 $N_e$ 个未测试种子 $\mathcal{H}_0^{(k)} \subset \mathcal{H}_0$，组成当轮候选池 $\mathcal{H}_k = \mathcal{I}_k \cup \mathcal{H}_0^{(k)}$，统一交给 $A_{\text{Coder}}$ 评估：
 
@@ -95,7 +95,7 @@ $$(h_{\text{best}}, \mathcal{E}_{\text{best}}, C_{\text{best}}) \leftarrow (h_{\
 
 最后由 `Meta-Review Agent`（$A_{\text{Meta}}$）结合修订稿 $P_{\text{new}}$ 和评审意见 $R_{\text{new}}$ 做出终裁 $d_{\text{meta}} \in \{\text{Accept}, \text{Refine}\}$。`Accept` 直接输出最终论文与代码 $(P^+, C^+)$；`Refine` 则把元评审意见交回 `Full-Set Engineer` 深度修改方法。若新方案严格击败旧方案，系统更新状态并将消融、写稿、模拟评审整条链路重走一遍（默认最多 1 轮）；否则丢弃修改，保留原最优结果。
 
-模型分工见 Appendix A.2：写代码、跑消融、做 Rebuttal 和草稿增强四个重度工程环节使用 Claude Code（Opus 4.8），其余规划、评审和检索环节均使用 Gemini 3.6 Flash。
+模型分工见附录 A.2：写代码、跑消融、做 Rebuttal 和草稿增强四个重度工程环节使用 Claude Code（Opus 4.8），其余规划、评审和检索环节均使用 Gemini 3.6 Flash。
 
 ## 实测表现：107 篇顶会考题的结果
 
@@ -118,6 +118,8 @@ $$(h_{\text{best}}, \mathcal{E}_{\text{best}}, C_{\text{best}}) \leftarrow (h_{\
 
 ### 对比人类顶会录用论文
 
+下表按对应会议分组对比，各会议组中表现更高的均分与接收率已加粗：
+
 | 对比组别（`†` 为 AI 生成） | 论文数 | ScholarPeer 均分 / 接收率 | Stanford 均分 / 接收率 |
 | :--- | :---: | :---: | :---: |
 | Agent4Science 2025 Accepted† | 4 | 3.0 ± 0.0 / 0.0% | 3.8 ± 0.4 / 0.0% |
@@ -127,7 +129,7 @@ $$(h_{\text{best}}, \mathcal{E}_{\text{best}}, C_{\text{best}}) \leftarrow (h_{\
 | ScientistTwo (ICLR 2026†) | 4/5 | **7.0 ± 1.2 / 100.0%** | **5.4 ± 0.2 / 75.0%** |
 | ScientistTwo (NeurIPS 2025†) | 33/38 | **7.3 ± 1.7 / 87.9%** | **5.6 ± 0.7 / 75.8%** |
 | ScientistTwo (ICML 2026 Spotlight†) | 49/64 | **7.6 ± 1.0 / 93.9%** | 5.7 ± 0.6 / 69.4% |
-| ScientistTwo (Overall†) | 86/107 | **7.5 ± 1.3 / 91.9%** | **5.7 ± 0.6 / 72.1%** |
+| **ScientistTwo (Overall†)** | **86/107** | 7.5 ± 1.3 / 91.9% | 5.7 ± 0.6 / 72.1% |
 
 在 ICLR 2026 和 NeurIPS 2025 上，ScientistTwo 的两套审稿均分都高于人类录用论文均值。但在 ICML 2026 Spotlight 这一档，外部审稿器给出的 5.7 分（人类 6.1）和 69.4% 接收率（人类 96.9%）说明它还达不到 Spotlight 级别的水准。
 
@@ -154,7 +156,7 @@ $$(h_{\text{best}}, \mathcal{E}_{\text{best}}, C_{\text{best}}) \leftarrow (h_{\
 
 ## 和 AutoSOTA 的对比：改配置还是改方法
 
-看整体性能增益（Table 4），AutoSOTA 在 105 个任务上中位增益 2.7%、平均增益 7.5%，ScientistTwo 在 86 个任务上中位增益 7.7%、平均增益 25.2%。但单看 ICLR 2026 那 4 篇共同任务，AutoSOTA 的账面增益（中位 5.0% / 平均 7.2%）反而盖过了 ScientistTwo（2.2% / 3.8%）。
+看整体性能增益（表 4），AutoSOTA 在 105 个任务上中位增益 2.7%、平均增益 7.5%，ScientistTwo 在 86 个任务上中位增益 7.7%、平均增益 25.2%。但单看 ICLR 2026 那 4 篇共同任务，AutoSOTA 的账面增益（中位 5.0% / 平均 7.2%）反而盖过了 ScientistTwo（2.2% / 3.8%）。
 
 乍一看挺反直觉的，翻到附录 B 看逐篇代码 diff 才明白怎么回事：AutoSOTA 在 5 篇里 0/5 引入新算法组件，全是原有代码里改 1 到 3 行配置，甚至有 1 篇直接动了评测脚本。
 
@@ -168,7 +170,36 @@ $$(h_{\text{best}}, \mathcal{E}_{\text{best}}, C_{\text{best}}) \leftarrow (h_{\
 
 TeCh 这一行最能看出两套系统的分歧：ScientistTwo 自己也找到了涨点手段，但消融实验证明提升来自通用训练技巧而非新架构，系统就把自己的高分方案拒掉了。
 
-## 案例一：DynaSpec-RAG（附录 D，完整生成的 16 页论文）
+## 案例一：Procrustes-DS（附录 C，AI 如何亲手推翻自己的理论）
+
+比起完美成品，附录 C 里记录的 `Procrustes-DS`（基于 NeurIPS 2025 的 `X-Mahalanobis` 改进 OOD 检测）研发日志其实更有意思。系统先提出了一套包含五个数学模块的初始方案，跑完消融后被自己的 Critic 逐条否决，最后全部重写并通过了复现审计。
+
+初始提案包含五个模块（第 36 到 37 页）：
+
+1. 用 RBF 核与标签核的 Hilbert-Schmidt 核投影（HSKP）做跨层加权：
+
+$$\text{HSKP}_l = \frac{\text{Tr}(K_l K_Y)}{\sqrt{\text{Tr}(K_l^2)\,\text{Tr}(K_Y^2)}}, \qquad \alpha_l = \frac{\exp(\text{HSKP}_l / \tau)}{\sum_{k=1}^L \exp(\text{HSKP}_k / \tau)}$$
+
+2. 用正交 Procrustes（SVD 求解 $Q_l = \arg\min_{Q \in O(d)} \|X_l Q - X_L\|_F^2$）把各层特征旋转对齐到顶层：$\tilde{x}_l = Q_l(x_l - \mu_l) + \mu_L$。
+3. 计算类子空间的正交零空间残差 $r_l(x) = \|(I - P_{c^*, l})(\tilde{x}_l - \mu_{c^*, l})\|_2$，在特征级做样本自适应层门控。
+4. 用图弹性网（Graphical Elastic-Net）估计类精度矩阵 $\hat{\Theta}_c = \arg\min_{\Theta \succ 0}(\text{Tr}(\hat{\Sigma}_c \Theta) - \log\det\Theta + \lambda_c \|\Theta\|_{1,\text{off}} + \mu_c \|\Theta\|_F^2)$ 计算马氏得分。
+5. 用 Dempster-Shafer 证据理论把马氏距离和 VLM 语义相似度融合起来（其中 $K = m_{\text{Mah}}(\text{OOD})m_{\text{VLM}}(\text{ID}) + m_{\text{Mah}}(\text{ID})m_{\text{VLM}}(\text{OOD})$ 为两路证据的冲突系数）：
+
+$$G_{\text{PDS}}(x) = \frac{m_{\text{Mah}}(\text{OOD}) \cdot m_{\text{VLM}}(\text{OOD})}{1 - K}$$
+
+这套公式单看纸面确实挺唬人，但消融实验跑完后，`Ablation Critic`（第 46 页）直接把这五个模块逐一否决了：
+
+1. 各层 HSKP 数值几乎全是 0.11 到 0.13，Softmax 后退化成均匀加权，没起到选层作用。
+2. 正交 Procrustes 对齐相比直接特征融合只带来 +0.01% AUROC，白加了复杂度。
+3. 特征级零空间门控在 near-OOD（CIFAR-10）上让 AUROC 从 96.83% 跌到 88.02%。
+4. 理论默认正则参数 $\lambda_0, \mu_0 = 0.1$ 与实际特征方差量级失配，导致 CIFAR-100-LT 降到 79.89%。
+5. 搭配 Sigmoid 置信函数的 DS 融合在 logit 空间里数学上退化成了无权线性求和，处理不了异质证据。
+
+收到反馈后，ScientistTwo 替换了全部五个组件：HSKP 换成 Fisher 判别度层权重，Procrustes 直接移除，特征级门控改成得分级非对称离流形门控 $\min(0, z - \theta)$，固定正则换成尺度匹配的协方差收缩与混合相对马氏距离，DS 融合换成加性对数证据融合（所有校准仅在 ID 训练集上 post-hoc 完成）。
+
+最终的 CoE 可复现性审计（第 47 页）给出 `Reproducible` 裁定：重跑 `final.py` 逐位复现了 6 个 OOD 基准平均 AUROC 99.56 / FPR95 2.17（CIFAR-100 ID Top-1 = 92.95%）。为排除伪造缓存的可能，审计员还从原始 PEFT Checkpoint 重新提取了测试特征并与本地缓存逐项比对，最大绝对误差为 `0.0`。
+
+## 案例二：DynaSpec-RAG（附录 D，完整生成的 16 页论文）
 
 附录 D 完整附上了 ScientistTwo 撰写的 ICLR 2025 格式论文 `DynaSpec-RAG`，目标是改进零样本时间序列预测框架 TS-RAG。
 
@@ -178,7 +209,7 @@ TS-RAG 把检索到的历史轨迹整段拼进预测，带来了三个问题：�
 
 ### 输出空间频域残差融合
 
-在查询样本标准化坐标系下计算频域残差，再乘回标准差 $\text{scale}_q$ 和验证集安全系数 $\beta$ 注入基线预测：
+在查询样本标准化坐标系下，将下文定义的低/高频残差 $r_{\text{low}}, r_{\text{high}}$ 经逐时间步门控权重 $g_{\text{low}}, g_{\text{high}}$ 加权后，再乘回标准差 $\text{scale}_q$ 和验证集安全系数 $\beta$ 注入基线预测：
 
 $$\hat{y}_q^{\text{final}} = \hat{y}_q^{\text{base}} + \beta \cdot \text{scale}_q \cdot \left(g_{\text{low}}(x_q) \odot r_{\text{low}} + g_{\text{high}}(x_q) \odot r_{\text{high}}\right)$$
 
@@ -190,13 +221,13 @@ $$\tilde{y}_i(t) = x_q(T) + \text{scale}_q \cdot \left(rz_{i,\text{fut}}(t) - rz
 
 ### Real-FFT 频域分解
 
-用硬低通掩码 $H_{\text{low}}$（对预测长度 $L=64$ 固定截断 $c_h=4$，不按数据集调参）分离宏观趋势与季节细节：
+用硬低通掩码 $H_{\text{low}}$（对预测长度 $L=64$ 固定取低通截止频率 bin $c_h=4$，不按数据集调参）分离宏观趋势与季节细节：
 
 $$y_i^{\text{low}} = \mathcal{F}^{-1}\!\left(H_{\text{low}} \odot \mathcal{F}(\tilde{y}_i)\right), \qquad y_i^{\text{high}} = \tilde{y}_i - y_i^{\text{low}}$$
 
 ### 内容与距离双因素检索注意力
 
-联合欧氏检索距离和 $L_2$ 归一化后的线性编码点积对 Top-$k$（$k=10$）近邻加权（$\alpha_{\text{content}}$ 初始化为 0，从纯距离注意力起步）：
+联合欧氏检索距离和 $L_2$ 归一化后的线性编码点积对 Top-$k$（$k=10$）近邻加权（其中 $\bar{d}_q$ 为该查询的平均检索距离，$\tau > 0$ 为可学习温度系数，$\alpha_{\text{content}}$ 初始化为 0，从纯距离注意力起步）：
 
 $$w_i = \frac{\exp\!\left(-d(e_q, e_i)/(\bar{d}_q \tau) + \alpha_{\text{content}} \cdot \langle \phi(\tilde{x}_q), \phi(\tilde{x}_i) \rangle / \sqrt{d}\right)}{\sum_{j=1}^{k} \exp\!\left(-d(e_q, e_j)/(\bar{d}_q \tau) + \alpha_{\text{content}} \cdot \langle \phi(\tilde{x}_q), \phi(\tilde{x}_j) \rangle / \sqrt{d}\right)}$$
 
@@ -220,34 +251,7 @@ $$\beta^* = \arg\min_{\beta \in [0, 1]} \left(\frac{\text{MSE}_{\text{val}}(\bet
 
 当 $\beta = 0$ 时目标值恒为 $2.0$，保证校准后的预测在验证集上不会比冻结基线差；遇到噪声检索域时自动退回基线。
 
-## 案例二：Procrustes-DS（附录 C，AI 如何亲手推翻自己的理论）
-
-比起完美成品，附录 C 里记录的 `Procrustes-DS`（基于 NeurIPS 2025 的 `X-Mahalanobis` 改进 OOD 检测）研发日志其实更有意思。系统先提出了一套包含五个数学模块的初始方案，跑完消融后被自己的 Critic 逐条否决，最后全部重写并通过了复现审计。
-
-初始提案包含五个模块（第 36 到 37 页）：
-
-1. 用 RBF 核与标签核的 Hilbert-Schmidt 核投影（HSKP）做跨层加权：
-
-$$\text{HSKP}_l = \frac{\text{Tr}(K_l K_Y)}{\sqrt{\text{Tr}(K_l^2)\,\text{Tr}(K_Y^2)}}, \qquad \alpha_l = \frac{\exp(\text{HSKP}_l / \tau)}{\sum_{k=1}^L \exp(\text{HSKP}_k / \tau)}$$
-
-2. 用正交 Procrustes（SVD 求解 $Q_l = \arg\min_{Q \in O(d)} \|X_l Q - X_L\|_F^2$）把各层特征旋转对齐到顶层：$\tilde{x}_l = Q_l(x_l - \mu_l) + \mu_L$。
-3. 计算类子空间的正交零空间残差 $r_l(x) = \|(I - P_{c^*, l})(\tilde{x}_l - \mu_{c^*, l})\|_2$，在特征级做样本自适应层门控。
-4. 用图弹性网（Graphical Elastic-Net）估计类精度矩阵 $\hat{\Theta}_c = \arg\min_{\Theta \succ 0}(\text{Tr}(\hat{\Sigma}_c \Theta) - \log\det\Theta + \lambda_c \|\Theta\|_{1,\text{off}} + \mu_c \|\Theta\|_F^2)$ 计算马氏得分。
-5. 用 Dempster-Shafer 证据理论把马氏距离和 VLM 语义相似度融合起来：
-
-$$G_{\text{PDS}}(x) = \frac{m_{\text{Mah}}(\text{OOD}) \cdot m_{\text{VLM}}(\text{OOD})}{1 - K}$$
-
-这套公式单看纸面确实挺唬人，但消融实验跑完后，`Ablation Critic`（第 46 页）直接把这五个模块逐一否决了：
-
-1. 各层 HSKP 数值几乎全是 0.11 到 0.13，Softmax 后退化成均匀加权，没起到选层作用。
-2. 正交 Procrustes 对齐相比直接特征融合只带来 +0.01% AUROC，白加了复杂度。
-3. 特征级零空间门控在 near-OOD（CIFAR-10）上让 AUROC 从 96.83% 跌到 88.02%。
-4. 理论默认正则参数 $\lambda_0, \mu_0 = 0.1$ 与实际特征方差量级失配，导致 CIFAR-100-LT 降到 79.89%。
-5. 搭配 Sigmoid 置信函数的 DS 融合在 logit 空间里数学上退化成了无权线性求和，处理不了异质证据。
-
-收到反馈后，ScientistTwo 替换了全部五个组件：HSKP 换成 Fisher 判别度层权重，Procrustes 直接移除，特征级门控改成得分级非对称离流形门控 $\min(0, z - \theta)$，固定正则换成尺度匹配的协方差收缩与混合相对马氏距离，DS 融合换成加性对数证据融合（所有校准仅在 ID 训练集上 post-hoc 完成）。
-
-最终的 CoE 可复现性审计（第 47 页）给出 `Reproducible` 裁定：重跑 `final.py` 逐位复现了 6 个 OOD 基准平均 AUROC 99.56 / FPR95 2.17（CIFAR-100 ID Top-1 = 92.95%）。为排除伪造缓存的可能，审计员还从原始 PEFT Checkpoint 重新提取了测试特征并与本地缓存逐项比对，最大绝对误差为 `0.0`。
+这套设计的真正提分点在自适应门控上：论文里的诊断实验测过，固定全局混合比例最多只能吃下约 1% 到 5% 的 MSE 收益，而理想逐样本混合的上限高达 13% 到 60%，因为检索到的历史曲线只在部分窗口里真正帮得上忙。靠这 0.27M 输出空间参数加 D-Guard 兜底，模型在不重训骨干的前提下稳赢 TS-RAG、Chronos-Bolt、TimesFM、Moirai 等一众基线，D-Guard 的无退化保证也在 7 个数据集里的 6 个上直接迁移到了测试集（仅 Electricity 有轻微验证-测试分布偏移）。
 
 ## 写在最后
 
