@@ -21,7 +21,7 @@ category: "tech"
 
 电子存储器面临同样的物理限制（并叠加存储介质本身的延迟差异）。存储器架构的核心目标是制造一种**错觉（Illusion）**：**看起来像主存/磁盘一样大，但访问速度像寄存器一样快**。
 
-在图书馆写报告时，你不会每看一句话就跑一趟书库，而是把当前最常用的几本书放在身边的**书桌（Desk）**上：
+在图书馆写报告时，你不会每看一句话就跑一趟书库，而是把当前最常用的几本书放在身边的<strong>书桌（Desk）</strong>上：
 - **书桌** $\leftrightarrow$ **高速缓存（Cache）**：容量小、位置近、访问极快，存放当前正在使用的“工作集（Working Set）”。
 - **主书库（Main Stacks）** $\leftrightarrow$ **主存（Main Memory / DRAM）**：容量大、包含全部数据，但访问代价高昂。
 
@@ -38,9 +38,9 @@ category: "tech"
 ![存储器层次结构金字塔](/blog-assets/cs61c/caches-intro/principle-of-locality-memory-hierarchy-pyramid.webp)
 
 **各层级之间的管理主体：**
-- **寄存器 $\leftrightarrow$ 主存**：由**编译器（Compiler）**通过 `load` / `store` 指令管理。
+- **寄存器 $\leftrightarrow$ 主存**：由<strong>编译器（Compiler）</strong>通过 `load` / `store` 指令管理。
 - **Cache $\leftrightarrow$ 主存**：由**高速缓存控制器（Cache Controller）硬件**自动管理，对软件透明。
-- **主存 $\leftrightarrow$ 磁盘**：由**操作系统（OS）与专用硬件（MMU）**通过**虚拟内存（Virtual Memory）**协同管理；用户程序也可通过文件流显式管理。
+- **主存 $\leftrightarrow$ 磁盘**：由<strong>操作系统（OS）与专用硬件（MMU）</strong>通过<strong>虚拟内存（Virtual Memory）</strong>协同管理；用户程序也可通过文件流显式管理。
 
 ### 1.3 存储介质特性对比（SRAM vs DRAM vs 辅存）
 
@@ -64,7 +64,9 @@ category: "tech"
 - **L3 Cache（System Level Cache）**：通常由多个 CPU 核心共享。
 
 > **二进制前缀换算例题**：若 `sysctl` 显示 `hw.l2cachesize: 4194304`（单位为字节），该 L2 Cache 容量是多少？
-> $$4194304\text{ B} = 2^{22}\text{ B} = 4 \times 2^{20}\text{ B} = 4\text{ MiB}$$
+> $$
+> 4194304\text{ B} = 2^{22}\text{ B} = 4 \times 2^{20}\text{ B} = 4\text{ MiB}
+> $$
 > （注意区分 IEC 二进制前缀 `KiB/MiB/GiB` $= 2^{10}/2^{20}/2^{30}$ 与十进制前缀 `KB/MB/GB` $= 10^3/10^6/10^9$。）
 
 ### 1.5 局部性原理（Principle of Locality）
@@ -75,7 +77,7 @@ category: "tech"
 | :--- | :--- | :--- |
 | **核心思想** | 如果某项数据刚被访问过，不久后很可能再次被访问。 | 如果某地址的数据刚被访问过，其**相邻地址**的数据不久后很可能被访问。 |
 | **图书馆类比** | 刚查完的书留在书桌上不立刻还回书库。 | 借阅百科全书第 1 卷时，顺手把同一书架上的第 2 卷也拿回来。 |
-| **硬件利用方式** | 将最近访问过的数据保留在靠近 CPU 的高速层级中（如 LRU 替换策略）。 | 以包含多个连续字节/字的**块（Block）**为单位从主存搬运到 Cache。 |
+| **硬件利用方式** | 将最近访问过的数据保留在靠近 CPU 的高速层级中（如 LRU 替换策略）。 | 以包含多个连续字节/字的<strong>块（Block）</strong>为单位从主存搬运到 Cache。 |
 
 ---
 
@@ -86,7 +88,9 @@ category: "tech"
 - **缓存块 / 缓存行（Cache Block / Cache Line）**：主存与 Cache 之间数据传输的最小固定单位。块大小通常大于一个字（如 64B 或 128B），以利用空间局部性。
 - **块大小（Block Size / Line Size）**：单个块中存放的数据字节数。
 - **容量（Capacity / Cache Size）**：Cache 所能存放的**主存数据总字节数**：
-  $$\text{Capacity} = \text{Number of Blocks} \times \text{Block Size}$$
+  $$
+  \text{Capacity} = \text{Number of Blocks} \times \text{Block Size}
+  $$
   > **考点注意**：题目说“32B Cache”时，**只计算数据区容量**，不包含 Tag、Valid Bit、Dirty Bit、LRU 位等元数据（Metadata）。
 - **标签（Tag）**：每个缓存条目（Cache Entry）附带的高位地址信息，用于识别当前块对应主存中的哪一片地址区域。
 - **Cache 温度（Cache Temperatures）**：
@@ -116,8 +120,10 @@ category: "tech"
 | **缓存命中（Cache Hit）** | **命中率（Hit Rate）**：命中次数占总访存次数的比例 | **命中时间（Hit Time, $T_{\text{hit}}$）**：访问 Cache 的延迟（**包含**判断是否命中的时间） |
 | **缓存缺失（Cache Miss）** | **缺失率（Miss Rate）**：$1 - \text{Hit Rate}$ | **缺失惩罚（Miss Penalty, $T_{\text{miss}}$）**：从下级存储器取出对应块并替换进当前 Cache 所需的额外时间 |
 
-**平均访存时间（Average Memory Access Time, AMAT）**公式：
-$$\text{AMAT} = \text{Hit Time} + \text{Miss Rate} \times \text{Miss Penalty}$$
+<strong>平均访存时间（Average Memory Access Time, AMAT）</strong>公式：
+$$
+\text{AMAT} = \text{Hit Time} + \text{Miss Rate} \times \text{Miss Penalty}
+$$
 
 **课程核心约定（务必牢记）：**
 1. 发生 **Cache Miss** 时，总访存耗时为 **Hit Time + Miss Penalty**（因为必须先查 Cache 才知道缺失，然后再付出 Miss Penalty）。
@@ -128,7 +134,9 @@ $$\text{AMAT} = \text{Hit Time} + \text{Miss Rate} \times \text{Miss Penalty}$$
 ![单级 L1 Cache 结构](/blog-assets/cs61c/caches-intro/amat-l1-only.webp)
 
 已知：L1 Hit Time = 1 cycle，L1 Miss Rate = 5%，L1 Miss Penalty = 200 cycles。
-$$\text{AMAT} = 1 + 0.05 \times 200 = 11\text{ cycles}$$
+$$
+\text{AMAT} = 1 + 0.05 \times 200 = 11\text{ cycles}
+$$
 从概率树理解：95% 的情况耗时 1 周期；5% 的情况耗时 $1 + 200 = 201$ 周期。验证：$0.95 \times 1 + 0.05 \times 201 = 0.95 + 10.05 = 11$ 周期。
 
 ![单级 L1 Cache 概率树](/blog-assets/cs61c/caches-intro/amat-l1-only-tree.webp)
@@ -140,11 +148,13 @@ $$\text{AMAT} = 1 + 0.05 \times 200 = 11\text{ cycles}$$
 在例题 1 基础上插入 L2 Cache：L1 Hit Time = 1 cycle，L1 Miss Rate = 5%，L2 Hit Time = 5 cycles，L2 Miss Rate = 15%，L2 Miss Penalty = 200 cycles。
 
 递归套用 AMAT 公式（L1 的平均 Miss Penalty 即为 L2 的 AMAT）：
-$$\begin{aligned}
+$$
+\begin{aligned}
 \text{AMAT} &= \text{L1 Hit Time} + \text{L1 Miss Rate} \times (\text{L2 Hit Time} + \text{L2 Miss Rate} \times \text{L2 Miss Penalty}) \\
 &= 1 + 0.05 \times (5 + 0.15 \times 200) \\
 &= 1 + 0.05 \times 35 = 2.75\text{ cycles}
-\end{aligned}$$
+\end{aligned}
+$$
 相比仅用 L1 Cache（11 cycles），加入 L2 Cache 后平均访存速度提升了 **4 倍**！
 
 ![两级 L1+L2 Cache 概率树](/blog-assets/cs61c/caches-intro/amat-l1-l2-tree.webp)
@@ -157,7 +167,9 @@ $$\begin{aligned}
 - **全局缺失率（Global Miss Rate）**：某一级 Cache 的缺失次数 $\div$ **CPU 发出的总访存次数**。
   - 上例中：$\text{Global MR}_{L1} = 5\%$，$\text{Global MR}_{L2} = \text{Local MR}_{L1} \times \text{Local MR}_{L2} = 5\% \times 15\% = 0.75\%$。
 - 用全局缺失率展开 AMAT 等价于：
-  $$\text{AMAT} = T_{\text{hit}, L1} + \text{Global MR}_{L1} \times T_{\text{hit}, L2} + \text{Global MR}_{L2} \times T_{\text{miss}, L2}$$
+  $$
+  \text{AMAT} = T_{\text{hit}, L1} + \text{Global MR}_{L1} \times T_{\text{hit}, L2} + \text{Global MR}_{L2} \times T_{\text{miss}, L2}
+  $$
 
 > **思考：为什么 L2 的局部缺失率（10%–20%）通常比 L1（1%–5%）更高？**
 > 因为 L1 已经过滤掉了绝大多数具有良好时间局部性的“简单”访存；到达 L2 的请求全部是在 L1 中缺失的“困难”访存。此外，L1 数据通常是 L2 数据的子集，若访存模式在大量不同地址间跳跃，L2 依然会频繁缺失。
@@ -165,13 +177,19 @@ $$\begin{aligned}
 ### 2.4 结合性能铁律（Iron Law）计算实际 CPI
 
 处理器性能铁律：
-$$\text{CPU Time} = \text{Instruction Count} \times \text{CPI} \times \text{Clock Cycle Time}$$
+$$
+\text{CPU Time} = \text{Instruction Count} \times \text{CPI} \times \text{Clock Cycle Time}
+$$
 
 当考虑 Cache 缺失导致的流水线停顿（Memory Stall Cycles）时，实际 CPI 为：
-$$\text{CPI}_{\text{actual}} = \text{CPI}_{\text{ideal}} + \text{Memory Stall Cycles per Instruction}$$
+$$
+\text{CPI}_{\text{actual}} = \text{CPI}_{\text{ideal}} + \text{Memory Stall Cycles per Instruction}
+$$
 
 其中，由于每条指令在 IF 阶段都需访问一次指令缓存（L1i / IMEM），而只有 `load`/`store` 指令（占比 $f_{\text{mem}}$）会在 MEM 阶段访问数据缓存（L1d / DMEM），因此：
-$$\text{Memory Stall Cycles per Instruction} = 1 \times \text{MR}_{I\$} \times \text{MP}_{I\$} + f_{\text{mem}} \times \text{MR}_{D\$} \times \text{MP}_{D\$}$$
+$$
+\text{Memory Stall Cycles per Instruction} = 1 \times \text{MR}_{I\$} \times \text{MP}_{I\$} + f_{\text{mem}} \times \text{MR}_{D\$} \times \text{MP}_{D\$}
+$$
 
 > **经典 CPI 计算例题**：某处理器理想 $\text{CPI}_{\text{ideal}} = 2$，指令缓存 L1i 缺失率 2%，数据缓存 L1d 缺失率 4%，程序中 36% 的指令为访存指令（`load`/`store`），两者的缺失惩罚均为 100 周期。求实际 CPI 及与理想情况的性能比。
 > - 指令缺失停顿：$1 \times 0.02 \times 100 = 2.0\text{ cycles/instr}$
@@ -249,7 +267,9 @@ $$\text{Memory Stall Cycles per Instruction} = 1 \times \text{MR}_{I\$} \times \
 ### 3.3 直接映射（Direct-Mapped Cache）
 
 - **放置策略**：每个主存块只能映射到 Cache 中的**唯一指定位置**（相当于 1-way 组相联）：
-  $$\text{Cache Index} = (\text{Block Address}) \bmod (\text{Number of Blocks in Cache})$$
+  $$
+  \text{Cache Index} = (\text{Block Address}) \bmod (\text{Number of Blocks in Cache})
+  $$
 - **地址划分**：分为 **Tag + Index + Offset** 三段。
 - **替换策略**：**不需要任何替换策略**（没有选择余地，只能直接覆盖对应 Index 处的原有块）。
 
@@ -277,7 +297,7 @@ $$\text{Memory Stall Cycles per Instruction} = 1 \times \text{MR}_{I\$} \times \
 ### 3.4 N 路组相联映射（N-Way Set-Associative Cache）
 
 - **放置策略**：将 Cache 划分为若干**组（Set）**，每组包含 $N$ 个槽位（称为 **$N$ 路 / Ways**）。主存块先通过 Index 映射到唯一一个组，然后可放入该组内的**任意一路**。
-- **有效位**：每组内有 $N$ 个块，每个块有独立 Tag，因此**每个块（而非每个组）**都需要独立的 Valid Bit。
+- **有效位**：每组内有 $N$ 个块，每个块有独立 Tag，因此<strong>每个块（而非每个组）</strong>都需要独立的 Valid Bit。
 - **识别方法**：用 Index 选中对应组，再用 $N$ 个比较器**并行比较**组内所有 $N$ 个块的 Tag 与 Valid 位。
 - **替换策略**：组满时，在**该组内部**采用 LRU、FIFO 或 Random 替换。
 
@@ -312,7 +332,7 @@ $$\text{Memory Stall Cycles per Instruction} = 1 \times \text{MR}_{I\$} \times \
 
 ### 3.6 写策略（Write Policy）
 
-所有相联度（DM / SA / FA）均可自由搭配写策略。写策略分为**写命中（Write Hit）**和**写缺失（Write Miss）**两个维度：
+所有相联度（DM / SA / FA）均可自由搭配写策略。写策略分为<strong>写命中（Write Hit）</strong>和<strong>写缺失（Write Miss）</strong>两个维度：
 
 #### 1. 写命中策略：Write-Through vs Write-Back
 
@@ -366,8 +386,8 @@ $$\text{Memory Stall Cycles per Instruction} = 1 \times \text{MR}_{I\$} \times \
 
 给定一段固定的访存序列和固定的块大小：
 1. 在**无限大容量、全相联**的 Cache 上运行：此时发生的所有缺失均为 **Compulsory Miss**。
-2. 在**目标容量、全相联（LRU）**的 Cache 上运行：新增的缺失（减去第 1 步）均为 **Capacity Miss**。
-3. 在**目标容量、目标相联度（DM 或 N-way SA）**的 Cache 上运行：剩余的缺失（减去第 1、2 步）均为 **Conflict Miss**。
+2. 在<strong>目标容量、全相联（LRU）</strong>的 Cache 上运行：新增的缺失（减去第 1 步）均为 **Capacity Miss**。
+3. 在<strong>目标容量、目标相联度（DM 或 N-way SA）</strong>的 Cache 上运行：剩余的缺失（减去第 1、2 步）均为 **Conflict Miss**。
 
 > **CS61C 考试重要说明（Non-Compulsory Miss & Conflict Hit）**：
 > - 全相联 Cache 可能发生的缺失：**Compulsory + Capacity**。
@@ -400,7 +420,7 @@ $$\text{Memory Stall Cycles per Instruction} = 1 \times \text{MR}_{I\$} \times \
 
 ### 4.3 软件优化：循环重排与 Cache 分块（Cache Blocking / Tiling）
 
-硬件固定时，程序员可通过重构访存顺序来充分利用局部性。以**矩阵乘法（DGEMM / IGEMM）**为例：计算 $C = A \times B$，其中 $A$ 为 $4 \times 8$，$B$ 为 $8 \times 4$，$C$ 为 $4 \times 4$，所有矩阵按 **C 语言行主序（Row-Major Order）**存储为 `int` 数组（`sizeof(int) = 4`）。
+硬件固定时，程序员可通过重构访存顺序来充分利用局部性。以<strong>矩阵乘法（DGEMM / IGEMM）</strong>为例：计算 $C = A \times B$，其中 $A$ 为 $4 \times 8$，$B$ 为 $8 \times 4$，$C$ 为 $4 \times 4$，所有矩阵按 <strong>C 语言行主序（Row-Major Order）</strong>存储为 `int` 数组（`sizeof(int) = 4`）。
 
 **硬件假设**：单级 128B 全相联 Cache，16B 块（共 **8 个块**，每块正好存 **4 个 `int`**），LRU 替换，Write-Back。
 - $A$ 的每一行有 8 个 `int` $\to$ 占 **2 个块**（前半行、后半行）。
@@ -458,7 +478,9 @@ for (int i = 0; i < N; i++) {
 
 **分块性能分析（P&H 4.4）**：
 - 对 $N \times N$ 矩阵，仅看容量缺失时，总内存字访问量从 $2N^3 + N^2$ 降至：
-  $$\frac{2N^3}{\text{BLOCKSIZE}} + N^2$$
+  $$
+  \frac{2N^3}{\text{BLOCKSIZE}} + N^2
+  $$
   访存量约减少为原来的 **`1 / BLOCKSIZE`**（性能提升约 `BLOCKSIZE` 倍）。
 - **局部性收益汇总**：
   - **$A$**：受益于**空间局部性**（按行连续读取）。
@@ -471,7 +493,7 @@ for (int i = 0; i < N; i++) {
 
 ### 5.1 动机与核心概念
 
-**虚拟内存（Virtual Memory, VM）**把主存（DRAM）当作磁盘（SSD/HDD）的“高速缓存”，同时为每个正在运行的**进程（Process）**提供独占完整地址空间的错觉。
+<strong>虚拟内存（Virtual Memory, VM）</strong>把主存（DRAM）当作磁盘（SSD/HDD）的“高速缓存”，同时为每个正在运行的<strong>进程（Process）</strong>提供独占完整地址空间的错觉。
 
 #### 两大核心动机
 1. **突破有限物理内存限制（Limited Memory，历史首要动机）**：例如 RV32I 的地址空间为 $2^{32}\text{ B} = 4\text{ GiB}$，若物理 DRAM 只有 1 GiB，没有虚拟内存时访问高地址会直接崩溃；引入虚拟内存后，可将不活跃数据存放在磁盘上。
@@ -511,7 +533,7 @@ for (int i = 0; i < N; i++) {
 
 ### 5.2 内存管理器、缺页异常与按需分页
 
-**内存管理器（Memory Manager）**由 CPU 硬件（**MMU，内存管理单元**）与软件（**操作系统 OS**）共同实现，承担三大职责：① 地址翻译（物理页无需连续存放）；② 进程间保护与隔离；③ 主存与磁盘间的数据换入/换出管理。
+<strong>内存管理器（Memory Manager）</strong>由 CPU 硬件（**MMU，内存管理单元**）与软件（**操作系统 OS**）共同实现，承担三大职责：① 地址翻译（物理页无需连续存放）；② 进程间保护与隔离；③ 主存与磁盘间的数据换入/换出管理。
 
 #### 缺页异常（Page Fault Exception）处理流程
 当 MMU 查页表发现目标 VPN 对应的页表项无效（页面不在主存，而在磁盘上）时，硬件触发**缺页异常**：
@@ -521,7 +543,7 @@ for (int i = 0; i < N; i++) {
    - 若该牺牲页的 **Dirty Bit = 1**，先将其写回磁盘；
    - 将请求的新页从磁盘加载到物理内存中，并更新对应页表项（填入新 PPN，置 Valid = 1）。
 3. **进程上下文切换（Context Switch）**：由于磁盘 I/O 耗时达**数百万周期**，OS 在等待磁盘传输期间会切换到其他就绪进程运行，从而摊销缺页代价、避免 CPU 空转。
-4. 磁盘 I/O 完成后触发外部**中断（Interrupt）**，OS 切回原进程，**重新执行（Re-execute）**那条触发缺页的访存指令（此时页表已有效，正常完成访问）。
+4. 磁盘 I/O 完成后触发外部**中断（Interrupt）**，OS 切回原进程，<strong>重新执行（Re-execute）</strong>那条触发缺页的访存指令（此时页表已有效，正常完成访问）。
 
 > **异常（Exception）vs 中断（Interrupt）**：
 > - **异常**：由当前进程执行指令**同步**触发，必须立即处理（如缺页异常、非法指令、除零、写保护违规；缺页异常由 OS 调页恢复，其余通常直接终止进程）。
@@ -556,7 +578,9 @@ for (int i = 0; i < N; i++) {
 
 - **一进程一页表**：每个进程有独立的页表，存放在 OS 受保护的主存区域（用户程序无权修改）。CPU 通过专用寄存器 **PTBR（Page Table Base Register，RISC-V 中称为 `satp`）** 指向当前运行进程的页表物理基址。
 - **单级页表（本课程默认假设）**：可看作以 VPN 为下标的巨大数组，覆盖该进程**全部**虚拟页。
-  $$\text{Page Table Size} = \text{Number of Virtual Pages} \times \text{PTE Size} = 2^{\text{VPN Bits}} \times \text{PTE Size}$$
+  $$
+  \text{Page Table Size} = \text{Number of Virtual Pages} \times \text{PTE Size} = 2^{\text{VPN Bits}} \times \text{PTE Size}
+  $$
 
 > **辨析（高频判断题）**：页表（Page Table）是一种 Cache 吗？
 > - **False！页表是查找表（Lookup Table），不是 Cache**。原因：① 页表项存的是**地址映射**，不是程序数据；② 页表包含**全部** VPN 的映射项，而不是某个下级表的子集。
@@ -605,11 +629,13 @@ for (int i = 0; i < N; i++) {
 - **判断**：TLB 是一种 Cache 吗？$\to$ **True！** 它存放的是下级页表条目的活跃子集，利用局部性加速地址翻译。
 - **典型参数**：
   - 容量：通常 **32–128 项**。
-  - 相联度：通常为**全相联（Fully Associative）**以最大化命中率（部分实现采用组相联，此时 VPN 进一步拆分为 `TLB Tag + TLB Index`）。
+  - 相联度：通常为<strong>全相联（Fully Associative）</strong>以最大化命中率（部分实现采用组相联，此时 VPN 进一步拆分为 `TLB Tag + TLB Index`）。
   - 替换策略：FIFO 或 Random（也有近似 LRU）。
   - 命中延迟：~1 个时钟周期。
 - **TLB 覆盖范围（TLB Reach）**：TLB 一次性可直接翻译的最大虚拟地址空间大小：
-  $$\text{TLB Reach} = (\text{\# TLB Entries}) \times (\text{Page Size})$$
+  $$
+  \text{TLB Reach} = (\text{\# TLB Entries}) \times (\text{Page Size})
+  $$
 
 ![TLB 缓存页表的活跃子集](/blog-assets/cs61c/vm/tlb-page-table.webp)
 
@@ -651,7 +677,7 @@ for (int i = 0; i < N; i++) {
 
 ![完整存储层次结构](/blog-assets/cs61c/vm/memory-hierarchy-full.webp)
 
-本课程默认采用 **PIPT（Physically Indexed, Physically Tagged）** Cache，即 Cache 的 Tag 和 Index 均来自**物理地址（PA）**。因此每次访存严格遵循**“先地址翻译，后数据访问”**两阶段：
+本课程默认采用 **PIPT（Physically Indexed, Physically Tagged）** Cache，即 Cache 的 Tag 和 Index 均来自**物理地址（PA）**。因此每次访存严格遵循<strong>“先地址翻译，后数据访问”</strong>两阶段：
 
 ![PIPT 架构下的地址划分](/blog-assets/cs61c/vm/pipt.webp)
 
@@ -696,17 +722,21 @@ for (int i = 0; i < N; i++) {
 - Disk（磁盘）：访问惩罚 = 20,000,000 cycles（10 ms）
 
 **1. 假设永不缺页（$R = 100\%$）：**
-$$\begin{aligned}
+$$
+\begin{aligned}
 \text{AMAT}_{\text{no-pf}} &= 1 + 0.05 \times (10 + 0.40 \times 200) \\
 &= 1 + 0.5 + 0.02 \times 200 = \mathbf{5.5\text{ cycles}}
-\end{aligned}$$
+\end{aligned}
+$$
 
 **2. 考虑按需分页（缺页率 $1 - R$）：**
-$$\begin{aligned}
+$$
+\begin{aligned}
 \text{AMAT} &= 1 + 0.05 \times 10 + 0.05 \times 0.40 \times \bigl(200 + (1 - R) \times 20,000,000\bigr) \\
 &= 5.5 + 0.02 \times (1 - R) \times 20,000,000 \\
 &= 5.5 + 400,000 \times (1 - R)
-\end{aligned}$$
+\end{aligned}
+$$
 
 代入不同缺页率对比：
 - 当 $R = 99.9999\%$（缺页率 $10^{-6}$）：$\text{AMAT} = 5.5 + 0.4 = \mathbf{5.9\text{ cycles}}$

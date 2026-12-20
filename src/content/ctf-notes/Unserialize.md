@@ -42,7 +42,7 @@ order: 4
 - `unserialize(file_get_contents(...))`
 - `session_decode()` / session 反序列化（题里也常见）
 
-**做题习惯：**先 grep 关键字：`unserialize`、`__destruct`、`__wakeup`、`phar://`、`session`。
+<strong>做题习惯：</strong>先 grep 关键字：`unserialize`、`__destruct`、`__wakeup`、`phar://`、`session`。
 
 ------
 
@@ -146,7 +146,7 @@ CTF 常见限制清单：
 - **wakeup 绕过**：有些题利用对象数量/引用/数组结构触发绕过（看题目版本与逻辑）
 - **编码问题**：URL 编码、Base64 包裹、gzip 包裹、`stripslashes` 等
 
-**调试建议：**本地起同版本 PHP，把题目类复制出来，写个小脚本 `unserialize($payload)` 看触发路径。
+<strong>调试建议：</strong>本地起同版本 PHP，把题目类复制出来，写个小脚本 `unserialize($payload)` 看触发路径。
 
 ------
 

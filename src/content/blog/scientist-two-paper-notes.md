@@ -21,7 +21,9 @@ category: "tech"
 
 论文把自主科研形式化为公式 (1)：给定科学问题 $G$（包含该领域的人类 SOTA 方法和基准），由 $N_a$ 个专用智能体组成的系统 $\mathcal{A}$ 自动产出论文 $P^+$ 和可复现代码库 $C^+$：
 
-$$(P^+, C^+) = \mathcal{A}(G), \quad \text{where } \mathcal{A} = \{A_1, A_2, \dots, A_{N_a}\} \tag{1}$$
+$$
+(P^+, C^+) = \mathcal{A}(G), \quad \text{where } \mathcal{A} = \{A_1, A_2, \dots, A_{N_a}\} \tag{1}
+$$
 
 每个阶段的控制逻辑都统一在论文第 5 页的一段伪代码里：先生成候选产物，再交给对应的 Critic 评估，通过就返回，有修改空间就按反馈迭代，超出轮数上限或直接被拒就丢弃。
 
@@ -57,7 +59,9 @@ def stage(candidate, critic, refine, max_rounds):
 
 论文将整套实现与验证流程封装成统一接口 $A_{\text{Coder}}$：
 
-$$h, \mathcal{E}_h, C_h, d_h, r_h = A_{\text{Coder}}(G, h) \tag{2}$$
+$$
+h, \mathcal{E}_h, C_h, d_h, r_h = A_{\text{Coder}}(G, h) \tag{2}
+$$
 
 ### 3. 基于历史轨迹的想法演化与筛选
 
@@ -65,15 +69,21 @@ $$h, \mathcal{E}_h, C_h, d_h, r_h = A_{\text{Coder}}(G, h) \tag{2}$$
 
 只靠演化容易卡在早期几个种子的局部最优里，所以每轮还会从 $\mathcal{H}_0$ 按新颖性降序补充 $N_e$ 个未测试种子 $\mathcal{H}_0^{(k)} \subset \mathcal{H}_0$，组成当轮候选池 $\mathcal{H}_k = \mathcal{I}_k \cup \mathcal{H}_0^{(k)}$，统一交给 $A_{\text{Coder}}$ 评估：
 
-$$\mathcal{R}_k = \left\{\, (h, \mathcal{E}_h, C_h, d_h, r_h) \;\middle|\; (h, \mathcal{E}_h, C_h, d_h, r_h) = A_{\text{Coder}}(G, h),\; h \in \mathcal{H}_k \,\right\} \tag{3}$$
+$$
+\mathcal{R}_k = \left\{\, (h, \mathcal{E}_h, C_h, d_h, r_h) \;\middle|\; (h, \mathcal{E}_h, C_h, d_h, r_h) = A_{\text{Coder}}(G, h),\; h \in \mathcal{H}_k \,\right\} \tag{3}
+$$
 
 默认每轮跑 2 个候选（1 个新种子加 1 个演化想法），上限 $K=4$ 轮。累计攒够 $S=4$ 个成功想法，即满足：
 
-$$\sum_{i=0}^{k} \sum_{h \in \mathcal{H}_i} \mathbb{I}(d_h = \text{Good}) \ge S$$
+$$
+\sum_{i=0}^{k} \sum_{h \in \mathcal{H}_i} \mathbb{I}(d_h = \text{Good}) \ge S
+$$
 
 就提前停止；如果跑满 $K$ 轮依然是 0 个成功，整个任务直接终止。最后由 `Selector Agent` 从全量通过的候选中挑出最优方案：
 
-$$h_{\text{best}}, \mathcal{E}_{\text{best}}, C_{\text{best}} = A_{\text{Selector}}\!\left(G,\; \{(h, \mathcal{E}_h, C_h) \mid d_h = \text{Good}\}\right) \tag{4}$$
+$$
+h_{\text{best}}, \mathcal{E}_{\text{best}}, C_{\text{best}} = A_{\text{Selector}}\!\left(G,\; \{(h, \mathcal{E}_h, C_h) \mid d_h = \text{Good}\}\right) \tag{4}
+$$
 
 ### 4. 消融实验与组件级反向改进
 
@@ -81,7 +91,9 @@ $$h_{\text{best}}, \mathcal{E}_{\text{best}}, C_{\text{best}} = A_{\text{Selecto
 
 这一步我觉得是整套流水线里最狠的设计：`Ablation Critic`（$A_{\text{AblCritic}}$）不只看指标涨没涨，还专门查**涨点到底是不是新机制带来的**。如果某个模块其实是负优化，或者提升全靠加了个 EMA、label smoothing 这种万金油技巧，它会直接打回 `Refine` 并给出诊断 $r_{\text{abl}}$，让 `Full-Set Engineer` 改方案得到 $(h_{\text{new}}, \mathcal{E}_{\text{new}}, C_{\text{new}})$。只有当 `Result Comparison Agent` 确认新结果严格优于旧结果时，系统才会替换状态：
 
-$$(h_{\text{best}}, \mathcal{E}_{\text{best}}, C_{\text{best}}) \leftarrow (h_{\text{new}}, \mathcal{E}_{\text{new}}, C_{\text{new}})$$
+$$
+(h_{\text{best}}, \mathcal{E}_{\text{best}}, C_{\text{best}}) \leftarrow (h_{\text{new}}, \mathcal{E}_{\text{new}}, C_{\text{new}})
+$$
 
 并重跑一轮消融（默认最多迭代 1 轮）。
 
@@ -178,14 +190,18 @@ TeCh 这一行最能看出两套系统的分歧：ScientistTwo 自己也找到�
 
 1. 用 RBF 核与标签核的 Hilbert-Schmidt 核投影（HSKP）做跨层加权：
 
-$$\text{HSKP}_l = \frac{\text{Tr}(K_l K_Y)}{\sqrt{\text{Tr}(K_l^2)\,\text{Tr}(K_Y^2)}}, \qquad \alpha_l = \frac{\exp(\text{HSKP}_l / \tau)}{\sum_{k=1}^L \exp(\text{HSKP}_k / \tau)}$$
+$$
+\text{HSKP}_l = \frac{\text{Tr}(K_l K_Y)}{\sqrt{\text{Tr}(K_l^2)\,\text{Tr}(K_Y^2)}}, \qquad \alpha_l = \frac{\exp(\text{HSKP}_l / \tau)}{\sum_{k=1}^L \exp(\text{HSKP}_k / \tau)}
+$$
 
 2. 用正交 Procrustes（SVD 求解 $Q_l = \arg\min_{Q \in O(d)} \|X_l Q - X_L\|_F^2$）把各层特征旋转对齐到顶层：$\tilde{x}_l = Q_l(x_l - \mu_l) + \mu_L$。
 3. 计算类子空间的正交零空间残差 $r_l(x) = \|(I - P_{c^*, l})(\tilde{x}_l - \mu_{c^*, l})\|_2$，在特征级做样本自适应层门控。
 4. 用图弹性网（Graphical Elastic-Net）估计类精度矩阵 $\hat{\Theta}_c = \arg\min_{\Theta \succ 0}(\text{Tr}(\hat{\Sigma}_c \Theta) - \log\det\Theta + \lambda_c \|\Theta\|_{1,\text{off}} + \mu_c \|\Theta\|_F^2)$ 计算马氏得分。
 5. 用 Dempster-Shafer 证据理论把马氏距离和 VLM 语义相似度融合起来（其中 $K = m_{\text{Mah}}(\text{OOD})m_{\text{VLM}}(\text{ID}) + m_{\text{Mah}}(\text{ID})m_{\text{VLM}}(\text{OOD})$ 为两路证据的冲突系数）：
 
-$$G_{\text{PDS}}(x) = \frac{m_{\text{Mah}}(\text{OOD}) \cdot m_{\text{VLM}}(\text{OOD})}{1 - K}$$
+$$
+G_{\text{PDS}}(x) = \frac{m_{\text{Mah}}(\text{OOD}) \cdot m_{\text{VLM}}(\text{OOD})}{1 - K}
+$$
 
 这套公式单看纸面确实挺唬人，但消融实验跑完后，`Ablation Critic`（第 46 页）直接把这五个模块逐一否决了：
 
@@ -211,25 +227,33 @@ TS-RAG 把检索到的历史轨迹整段拼进预测，带来了三个问题：�
 
 在查询样本标准化坐标系下，将下文定义的低/高频残差 $r_{\text{low}}, r_{\text{high}}$ 经逐时间步门控权重 $g_{\text{low}}, g_{\text{high}}$ 加权后，再乘回标准差 $\text{scale}_q$ 和验证集安全系数 $\beta$ 注入基线预测：
 
-$$\hat{y}_q^{\text{final}} = \hat{y}_q^{\text{base}} + \beta \cdot \text{scale}_q \cdot \left(g_{\text{low}}(x_q) \odot r_{\text{low}} + g_{\text{high}}(x_q) \odot r_{\text{high}}\right)$$
+$$
+\hat{y}_q^{\text{final}} = \hat{y}_q^{\text{base}} + \beta \cdot \text{scale}_q \cdot \left(g_{\text{low}}(x_q) \odot r_{\text{low}} + g_{\text{high}}(x_q) \odot r_{\text{high}}\right)
+$$
 
 ### 单步上下文边界连续延拓
 
 将第 $i$ 条标准化检索未来轨迹 $rz_{i,\text{fut}}$ 锚定到查询末端观测 $x_q(T)$，消除 $t = T+1$ 处的阶跃跳变，满足 $C^0$ 连续：
 
-$$\tilde{y}_i(t) = x_q(T) + \text{scale}_q \cdot \left(rz_{i,\text{fut}}(t) - rz_{i,\text{ctx}}(T)\right), \quad t = 1, \dots, L$$
+$$
+\tilde{y}_i(t) = x_q(T) + \text{scale}_q \cdot \left(rz_{i,\text{fut}}(t) - rz_{i,\text{ctx}}(T)\right), \quad t = 1, \dots, L
+$$
 
 ### Real-FFT 频域分解
 
 用硬低通掩码 $H_{\text{low}}$（对预测长度 $L=64$ 固定取低通截止频率 bin $c_h=4$，不按数据集调参）分离宏观趋势与季节细节：
 
-$$y_i^{\text{low}} = \mathcal{F}^{-1}\!\left(H_{\text{low}} \odot \mathcal{F}(\tilde{y}_i)\right), \qquad y_i^{\text{high}} = \tilde{y}_i - y_i^{\text{low}}$$
+$$
+y_i^{\text{low}} = \mathcal{F}^{-1}\!\left(H_{\text{low}} \odot \mathcal{F}(\tilde{y}_i)\right), \qquad y_i^{\text{high}} = \tilde{y}_i - y_i^{\text{low}}
+$$
 
 ### 内容与距离双因素检索注意力
 
 联合欧氏检索距离和 $L_2$ 归一化后的线性编码点积对 Top-$k$（$k=10$）近邻加权（其中 $\bar{d}_q$ 为该查询的平均检索距离，$\tau > 0$ 为可学习温度系数，$\alpha_{\text{content}}$ 初始化为 0，从纯距离注意力起步）：
 
-$$w_i = \frac{\exp\!\left(-d(e_q, e_i)/(\bar{d}_q \tau) + \alpha_{\text{content}} \cdot \langle \phi(\tilde{x}_q), \phi(\tilde{x}_i) \rangle / \sqrt{d}\right)}{\sum_{j=1}^{k} \exp\!\left(-d(e_q, e_j)/(\bar{d}_q \tau) + \alpha_{\text{content}} \cdot \langle \phi(\tilde{x}_q), \phi(\tilde{x}_j) \rangle / \sqrt{d}\right)}$$
+$$
+w_i = \frac{\exp\!\left(-d(e_q, e_i)/(\bar{d}_q \tau) + \alpha_{\text{content}} \cdot \langle \phi(\tilde{x}_q), \phi(\tilde{x}_i) \rangle / \sqrt{d}\right)}{\sum_{j=1}^{k} \exp\!\left(-d(e_q, e_j)/(\bar{d}_q \tau) + \alpha_{\text{content}} \cdot \langle \phi(\tilde{x}_q), \phi(\tilde{x}_j) \rangle / \sqrt{d}\right)}
+$$
 
 聚合近邻子带 $y_{\text{knn}}^{\text{band}} = \sum_{i=1}^k w_i y_i^{\text{band}}$ 后，与冻结基线子带作差得到残差 $r_{\text{band}} = y_{\text{knn}}^{\text{band}} - y_{\text{base}}^{\text{band}}$。
 
@@ -237,17 +261,23 @@ $$w_i = \frac{\exp\!\left(-d(e_q, e_i)/(\bar{d}_q \tau) + \alpha_{\text{content}
 
 拼接逐时间步残差、近邻方差、基线幅值以及检索距离统计、边界斜率突变等信任特征 $f_{\text{trust}}(x_q, \mathcal{C})$，经两层 GELU MLP 映射为各频段权重（输出层零初始化、偏置设为 $\sigma^{-1}(0.15)$，保证训练起点保守）：
 
-$$\left[g_{\text{low}}(x_q),\, g_{\text{high}}(x_q)\right] = \sigma\!\left(\text{MLP}_{\text{gate}}\!\left(\text{LN}(f_{\text{trust}}(x_q, \mathcal{C}))\right)\right)$$
+$$
+\left[g_{\text{low}}(x_q),\, g_{\text{high}}(x_q)\right] = \sigma\!\left(\text{MLP}_{\text{gate}}\!\left(\text{LN}(f_{\text{trust}}(x_q, \mathcal{C}))\right)\right)
+$$
 
 ### 联合训练目标与验证集安全开关 D-Guard
 
 骨干与检索器全程冻结，仅用时域 Huber 与频域 L1 联合损失优化 0.27M 参数（$\delta = 1.0, \lambda = 0.1$）：
 
-$$\mathcal{L}_{\text{total}} = \text{Huber}\!\left(\hat{y}_q^{\text{final}}, y_q;\, \delta = 1.0\right) + \lambda \cdot \left\|\text{rFFT}(\hat{y}_q^{\text{final}}) - \text{rFFT}(y_q)\right\|_1$$
+$$
+\mathcal{L}_{\text{total}} = \text{Huber}\!\left(\hat{y}_q^{\text{final}}, y_q;\, \delta = 1.0\right) + \lambda \cdot \left\|\text{rFFT}(\hat{y}_q^{\text{final}}) - \text{rFFT}(y_q)\right\|_1
+$$
 
 最后在验证集上对网格 $\beta \in \{0.0, 0.025, \dots, 1.0\}$ 搜索最优全局缩放：
 
-$$\beta^* = \arg\min_{\beta \in [0, 1]} \left(\frac{\text{MSE}_{\text{val}}(\beta)}{\text{MSE}_{\text{base, val}}} + \frac{\text{MAE}_{\text{val}}(\beta)}{\text{MAE}_{\text{base, val}}}\right)$$
+$$
+\beta^* = \arg\min_{\beta \in [0, 1]} \left(\frac{\text{MSE}_{\text{val}}(\beta)}{\text{MSE}_{\text{base, val}}} + \frac{\text{MAE}_{\text{val}}(\beta)}{\text{MAE}_{\text{base, val}}}\right)
+$$
 
 当 $\beta = 0$ 时目标值恒为 $2.0$，保证校准后的预测在验证集上不会比冻结基线差；遇到噪声检索域时自动退回基线。
 

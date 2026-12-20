@@ -34,7 +34,7 @@ Claude Code 技能目录和 MCP 状态的详细检查结果见[部署记录](/pr
 
 ## Codex
 
-技能位于 `~/.codex/skills/src-research/SKILL.md`，全局入口为 `~/.codex/AGENTS.md`。**2026-09-21 已从 `~/.codex/config.toml` 注销本项目的 Quake、Netlas、FOFA、Playwright MCP 注册并归档服务目录；`src-research` 技能与项目源码保留。**因此当前记录状态下，Codex 仍可使用技能说明，但本项目的四个 MCP 不会由 Codex 加载。
+技能位于 `~/.codex/skills/src-research/SKILL.md`，全局入口为 `~/.codex/AGENTS.md`。<strong>2026-09-21 已从 `~/.codex/config.toml` 注销本项目的 Quake、Netlas、FOFA、Playwright MCP 注册并归档服务目录；`src-research` 技能与项目源码保留。</strong>因此当前记录状态下，Codex 仍可使用技能说明，但本项目的四个 MCP 不会由 Codex 加载。
 
 移除前的部署使用 `scripts/deploy_codex.py`，并由 `codex mcp list` 检查 MCP 注册。若重新部署，先核对当前配置和备份，再使用该脚本预检；`--apply` 才会安装。
 

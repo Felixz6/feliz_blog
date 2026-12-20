@@ -37,6 +37,7 @@ test("Blog archive exposes one RISC-V / CS61C series entrance while all 5 chapte
     assert.match(chapter, /## /);
     assert.doesNotMatch(chapter, /\]\([^)]*\.md(?:#[^)]*)?\)/);
     assert.doesNotMatch(chapter, /\.\.\/course-notes\//);
+    assert.doesNotMatch(chapter, /\$\$[ \t]*\\begin\{|\\end\{[^}]*\}[ \t]*\$\$/);
   }
 });
 

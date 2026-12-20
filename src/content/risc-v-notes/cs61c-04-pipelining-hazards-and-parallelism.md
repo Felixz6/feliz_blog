@@ -40,11 +40,15 @@ category: "tech"
 
 衡量处理器性能最根本、最可靠的指标是**程序执行时间（Program Execution Time）**。经典 CPU 性能方程（铁律）将其分解为三个独立因子的乘积：
 
-$$\frac{\text{Time}}{\text{Program}} = \frac{\text{Instructions}}{\text{Program}} \times \frac{\text{Cycles}}{\text{Instruction}} \times \frac{\text{Time}}{\text{Cycle}}$$
+$$
+\frac{\text{Time}}{\text{Program}} = \frac{\text{Instructions}}{\text{Program}} \times \frac{\text{Cycles}}{\text{Instruction}} \times \frac{\text{Time}}{\text{Cycle}}
+$$
 
 简写为：
 
-$$T_{\text{exec}} = \text{IC} \times \text{CPI} \times T_{\text{clk}} = \frac{\text{IC} \times \text{CPI}}{f}$$
+$$
+T_{\text{exec}} = \text{IC} \times \text{CPI} \times T_{\text{clk}} = \frac{\text{IC} \times \text{CPI}}{f}
+$$
 
 其中三大因子的决定因素如下：
 
@@ -65,11 +69,15 @@ $$T_{\text{exec}} = \text{IC} \times \text{CPI} \times T_{\text{clk}} = \frac{\t
 
 **指令吞吐率（Instruction Throughput）** 是铁律后两项乘积的倒数：
 
-$$\text{Throughput} = \frac{\text{Instructions}}{\text{Time}} = \frac{\text{Instructions}}{\text{Cycles}} \times \frac{\text{Cycles}}{\text{Time}} = \frac{f}{\text{CPI}} = \text{IPC} \times f$$
+$$
+\text{Throughput} = \frac{\text{Instructions}}{\text{Time}} = \frac{\text{Instructions}}{\text{Cycles}} \times \frac{\text{Cycles}}{\text{Time}} = \frac{f}{\text{CPI}} = \text{IPC} \times f
+$$
 
 其中 $\text{IPC} = \frac{1}{\text{CPI}}$（Instructions Per Cycle，每周期指令数）。因此程序执行时间也可写作：
 
-$$T_{\text{exec}} = \frac{\text{IC}}{\text{Throughput}}$$
+$$
+T_{\text{exec}} = \frac{\text{IC}}{\text{Throughput}}
+$$
 
 > **铁律核心警示**：切忌孤立地优化某一项！例如修改 ISA 降低了 $\text{IC}$，但可能导致更复杂的译码/执行路径，使 $T_{\text{clk}}$ 变长或 $\text{CPI}$ 上升，最终反而拖慢总执行时间。**唯一可靠的评价标准是总执行时间。**
 
@@ -93,7 +101,7 @@ $$T_{\text{exec}} = \frac{\text{IC}}{\text{Throughput}}$$
 判断下列说法正误：
 1. **IPC 是每增加 1 个时钟周期平均能完成的指令数。** —— **正确**。
 2. **CPI 是每多完成 1 条指令平均所需的时钟周期数。** —— **正确**。
-3. **CPI 是执行每条指令平均所需的时钟周期数。** —— **错误！** 在流水线中多条指令重叠执行，这样定义会“重复计算”时间；该表述描述的是**指令延迟（Instruction Latency）**而非 CPI。
+3. **CPI 是执行每条指令平均所需的时钟周期数。** —— **错误！** 在流水线中多条指令重叠执行，这样定义会“重复计算”时间；该表述描述的是<strong>指令延迟（Instruction Latency）</strong>而非 CPI。
 
 ---
 
@@ -103,7 +111,7 @@ $$T_{\text{exec}} = \frac{\text{IC}}{\text{Throughput}}$$
 
 1. **提高时钟频率**：受限于工艺物理极限与芯片散热/功耗墙。
 2. **加深流水线级数（Deeper Pipeline）**：如 10 级、15 级流水线。每级逻辑变短可缩短 $T_{\text{clk}}$，但**三大冒险的概率与惩罚周期显著增加**，导致平均 $\text{CPI}$ 明显上升（$>1$）。
-3. **超标量处理器（Superscalar Processor）**：采用**多发射（Multiple-Issue）**机制，每个时钟周期同时启动多条指令，内部配备多个执行单元（各自拥有独立流水线）。
+3. **超标量处理器（Superscalar Processor）**：采用<strong>多发射（Multiple-Issue）</strong>机制，每个时钟周期同时启动多条指令，内部配备多个执行单元（各自拥有独立流水线）。
    - 常结合硬件动态**乱序执行（Out-of-Order Execution）**，动态重排指令以隐藏冒险停顿。
    - 由于 $\text{IPC} > 1$，超标量处理器可实现 **平均 $\text{CPI} < 1$**。
    - **区分超标量与多核（Multicore）**：超标量是在**单个核心**内通过多条流水线并行执行同一线程的多条指令（利用指令级并行 ILP）；多核则是多个独立核心同时执行不同线程（利用线程级并行 TLP）。
@@ -119,13 +127,19 @@ $$T_{\text{exec}} = \frac{\text{IC}}{\text{Throughput}}$$
 - **能量（Energy，单位 J）** 才是电池存储和电费计量的对象；**功率（Power，单位 W = J/s）** 只是能量消耗的速率，因此单纯看功率并非衡量效率的好指标。
 - **程序总能耗与功耗公式**：
 
-$$\frac{\text{Energy}}{\text{Program}} = \frac{\text{Instructions}}{\text{Program}} \times \frac{\text{Energy}}{\text{Instruction}}$$
+$$
+\frac{\text{Energy}}{\text{Program}} = \frac{\text{Instructions}}{\text{Program}} \times \frac{\text{Energy}}{\text{Instruction}}
+$$
 
-$$\text{Power} = \frac{\text{Energy (J)}}{\text{Second}} = \frac{\text{Energy}}{\text{Instruction}} \times \frac{\text{Instructions}}{\text{Cycle}} \times \frac{\text{Cycles}}{\text{Second}}$$
+$$
+\text{Power} = \frac{\text{Energy (J)}}{\text{Second}} = \frac{\text{Energy}}{\text{Instruction}} \times \frac{\text{Instructions}}{\text{Cycle}} \times \frac{\text{Cycles}}{\text{Second}}
+$$
 
 - **CMOS 动态功耗定律（考试高频公式）**：
 
-$$P_{\text{dynamic}} \propto C \cdot V^2 \cdot f$$
+$$
+P_{\text{dynamic}} \propto C \cdot V^2 \cdot f
+$$
 
 其中 $C$ 为等效开关电容，$V$ 为供电电压，$f$ 为时钟频率。
   - **关键推论**：动态功耗与电压的**平方**成正比、与频率成正比。降低电压可大幅改善能效（$V^2$ 项），但会降低晶体管开关速度从而限制频率；反之，一味拉高主频和电压会迅速撞上**功耗墙（Power Wall）**——这也是现代处理器主频长期停留在 ~5 GHz 左右、转向多核并行的根本物理原因。
@@ -194,7 +208,9 @@ $$P_{\text{dynamic}} \propto C \cdot V^2 \cdot f$$
 - 五级流水线耗时：$(10^6 + 4) \times 200\text{ ps} = 200,000,800\text{ ps}$（额外的 4 个周期为流水线装填 startup 时间）
 - 加速比：
 
-$$\text{Speedup} = \frac{800,000,000\text{ ps}}{200,000,800\text{ ps}} \approx \frac{800\text{ ps}}{200\text{ ps}} = 4\times$$
+$$
+\text{Speedup} = \frac{800,000,000\text{ ps}}{200,000,800\text{ ps}} \approx \frac{800\text{ ps}}{200\text{ ps}} = 4\times
+$$
 
 **为何达不到理论的 5 倍加速？**
 1. **各阶段耗时不均衡（Imperfectly Balanced Stages）**：ID 和 WB 只需 100 ps，却被迫拉长到 200 ps；
@@ -223,7 +239,7 @@ $$\text{Speedup} = \frac{800,000,000\text{ ps}}{200,000,800\text{ ps}} \approx \
 
 1. **IF（Instruction Fetch，取指）**：用 PC 从 IMEM 取出指令并计算 `PC + 4`。由当前处于 `MEM` 阶段的较早指令产生 `PCSel` 控制信号，决定下一条指令的 PC。
 2. **ID（Instruction Decode，译码）**：从 `IF/ID` 获取指令位，译码并读取 RegFile（`rs1`、`rs2`），经立即数生成器产生 32 位立即数 `imm`。
-3. **EX（Execute，执行）**：从 `ID/EX` 获取操作数与指令位，用 ALU 执行算术/逻辑/地址计算，同时用**分支比较器（Branch Comparator）**比较两个源寄存器值。
+3. **EX（Execute，执行）**：从 `ID/EX` 获取操作数与指令位，用 ALU 执行算术/逻辑/地址计算，同时用<strong>分支比较器（Branch Comparator）</strong>比较两个源寄存器值。
 4. **MEM（Memory Access，访存）**：从 `EX/MEM` 获取内存地址与待写数据，访问 DMEM（Load/Store）；**同时由控制单元结合分支比较结果确定 `PCSel` 信号**。
 5. **WB（Write Back，写回）**：从 `MEM/WB` 获取待写数据与 `WBSel` 选择信号，将结果写回 RegFile（采用下降沿/前半周期写入，见第三章）。
 
@@ -497,7 +513,7 @@ sw  t4, 16(a0)
 #### 方案 2：静态预测“不跳转” + 错判清空（Assume Branch Not Taken + Flush）
 CS61C 五级流水线的默认做法：先假设分支**不跳转**，继续顺序取指执行 `PC+4`；到第 4 周期（`MEM`）揭晓结果：
 - **若实际未跳转（预测命中）**：流水线全速运行，**0 周期惩罚**！
-- **若实际跳转（预测失败）**：立即**清空（Flush）**当前处于 `IF`、`ID`、`EX` 的 3 条指令（将其转化为 NOP，确保不修改寄存器或内存），在第 5 周期从目标 `Label` 取指 → **3 周期惩罚**：
+- **若实际跳转（预测失败）**：立即<strong>清空（Flush）</strong>当前处于 `IF`、`ID`、`EX` 的 3 条指令（将其转化为 NOP，确保不修改寄存器或内存），在第 5 周期从目标 `Label` 取指 → **3 周期惩罚**：
 
 | Instruction | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
 | :--- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
@@ -515,7 +531,9 @@ CS61C 五级流水线的默认做法：先假设分支**不跳转**，继续顺�
 - **动态分支预测（Dynamic Prediction）**：硬件根据每条分支指令在运行时的历史行为（如 1-bit / 2-bit 分支预测缓冲器 BTB/BHT）动态调整预测，循环中准确率可达 90%~99%。
 - **平均 CPI 与分支惩罚计算公式（考试高频）**：
 
-$$\text{CPI}_{\text{actual}} = \text{CPI}_{\text{ideal}} + \text{BranchFreq} \times \text{MispredictRate} \times \text{BranchPenalty}$$
+$$
+\text{CPI}_{\text{actual}} = \text{CPI}_{\text{ideal}} + \text{BranchFreq} \times \text{MispredictRate} \times \text{BranchPenalty}
+$$
 
   - *例*：理想 $\text{CPI}=1$，程序中 20% 为分支指令，采用“预测不跳转”且实际跳转率（即错判率）为 60%，分支惩罚为 3 周期，则实际 $\text{CPI} = 1 + 0.20 \times 0.60 \times 3 = 1.36$。
 
@@ -552,21 +570,29 @@ $$\text{CPI}_{\text{actual}} = \text{CPI}_{\text{ideal}} + \text{BranchFreq} \ti
 
 设原程序执行时间为 $T_{\text{old}}$，其中受优化影响的部分耗时 $T_{\text{affected}}$，不受影响（串行）的部分耗时 $T_{\text{unaffected}}$，优化部分的加速倍数为 $S$（$\text{factor}_{\text{improvement}}$）：
 
-$$T_{\text{new}} = \frac{T_{\text{affected}}}{S} + T_{\text{unaffected}}$$
+$$
+T_{\text{new}} = \frac{T_{\text{affected}}}{S} + T_{\text{unaffected}}
+$$
 
 定义优化后的总加速比（Speedup）：
 
-$$\text{Speedup} = \frac{T_{\text{old}}}{T_{\text{new}}}$$
+$$
+\text{Speedup} = \frac{T_{\text{old}}}{T_{\text{new}}}
+$$
 
 设可优化部分占原执行时间的比例为 $f$（$\text{frac}_{\text{optimized}}$），不可优化（串行）比例为 $s = 1 - f$，则有 **Amdahl 定律标准公式**：
 
-$$\text{Speedup} = \frac{1}{(1 - f) + \dfrac{f}{S}} = \frac{1}{s + \dfrac{1 - s}{S}}$$
+$$
+\text{Speedup} = \frac{1}{(1 - f) + \dfrac{f}{S}} = \frac{1}{s + \dfrac{1 - s}{S}}
+$$
 
 #### 理论极限（“令人心碎的定律”）
 
 假设使用 $P$ 个处理器对可并行部分实现理想 $P$ 倍加速（$S = P$）：
 
-$$\text{Speedup}(P) = \frac{1}{s + \dfrac{1 - s}{P}} \xrightarrow{P \to \infty} \frac{1}{s}$$
+$$
+\text{Speedup}(P) = \frac{1}{s + \dfrac{1 - s}{P}} \xrightarrow{P \to \infty} \frac{1}{s}
+$$
 
 即使拥有无限多个处理器（$P \to \infty$），程序的最大加速比也**永远无法超过 $\frac{1}{s}$**（串行比例的倒数）！例如只要有 10% 的代码必须串行（$s = 0.1$），无论多少核，最高加速比都达不到 10 倍。
 
@@ -576,7 +602,9 @@ $$\text{Speedup}(P) = \frac{1}{s + \dfrac{1 - s}{P}} \xrightarrow{P \to \infty} 
 
 1. **例题 1**：某程序有 $1/3$ 的执行时间可通过多线程提速 2 倍，求整体加速比。
    - $f = 1/3$，$S = 2$：
-   $$\text{Speedup} = \frac{1}{(1 - 1/3) + \frac{1/3}{2}} = \frac{1}{2/3 + 1/6} = \frac{1}{5/6} = 1.2\times$$
+   $$
+   \text{Speedup} = \frac{1}{(1 - 1/3) + \frac{1/3}{2}} = \frac{1}{2/3 + 1/6} = \frac{1}{5/6} = 1.2\times
+   $$
 2. **例题 2（Quick Check）**：现有 128 个处理器可将并行部分提速 128 倍。若想获得至少 **10 倍**整体加速，串行比例 $s$ 最多能占多少？（选项：A. 50% / B. 15% / C. 10% / D. 9%）
    - 解不等式 $\frac{1}{s + \frac{1-s}{128}} \ge 10 \implies s + \frac{1-s}{128} \le 0.1 \implies 127s + 1 \le 12.8 \implies s \le \frac{11.8}{127} \approx 9.29\%$。
    - 当 $s = 10\%$ 时加速比仅 $9.34 < 10$；选 **D（9%）**（此时加速比约 $10.29\times$）。
@@ -653,7 +681,7 @@ CS61C 用 **DGEMM（Double-precision General Matrix Multiplication，双精度�
 
 ### 5.2 Flynn 分类法（Flynn's Taxonomy）
 
-按**指令流（Instruction Streams）**和**数据流（Data Streams）**的单/多组合，将计算机硬件分为四类：
+按<strong>指令流（Instruction Streams）</strong>和<strong>数据流（Data Streams）</strong>的单/多组合，将计算机硬件分为四类：
 
 | 指令流 \ 数据流 | 单数据流（Single Data） | 多数据流（Multiple Data） |
 | :--- | :--- | :--- |
@@ -774,7 +802,7 @@ int sum = tmp_arr[0] + tmp_arr[1] + tmp_arr[2] + tmp_arr[3]; // 标量规约求�
 1. **独立执行流**：每个核心拥有自己的数据通路（PC、寄存器堆、ALU、控制单元）以及**私有的 L1 和 L2 缓存**。
 2. **共享内存模型（Shared Memory Model）**：所有核心共享同一物理地址空间（主存 DRAM，通常也共享 L3 缓存）和 I/O 接口。
    - **优点**：核心间可直接通过读写共享内存变量通信，只需一份主存。
-   - **缺点**：跨核通信经过慢速主存/总线开销大；需要复杂的**同步（Synchronization）**与**缓存一致性（Cache Coherence）**机制，且同步串行化最终受 Amdahl 定律限制。
+   - **缺点**：跨核通信经过慢速主存/总线开销大；需要复杂的<strong>同步（Synchronization）</strong>与<strong>缓存一致性（Cache Coherence）</strong>机制，且同步串行化最终受 Amdahl 定律限制。
 
 ---
 
@@ -839,7 +867,7 @@ int sum = tmp_arr[0] + tmp_arr[1] + tmp_arr[2] + tmp_arr[3]; // 标量规约求�
 利用黎曼和近似计算 $\pi = \int_0^1 \frac{4.0}{1+x^2}\,dx \approx \sum_{i=0}^{N-1} \frac{4.0}{1+x_i^2} \Delta x$：
 
 - **错误并行写法（直接加 `#pragma omp parallel for` 累加共享 `sum`）**：多个线程同时读写共享变量 `sum += ...`，触发严重**数据竞争**，结果错误！
-- **修正方案 A：线程局部数组 `sum[NUM_THREADS]`**（每个线程累加到 `sum[tid]`，并行区结束后主线程再汇总）—— 消除了数据竞争，但 `sum[0]`、`sum[1]` 等相邻元素位于同一缓存行，会引发**伪共享（False Sharing）**降低性能！
+- **修正方案 A：线程局部数组 `sum[NUM_THREADS]`**（每个线程累加到 `sum[tid]`，并行区结束后主线程再汇总）—— 消除了数据竞争，但 `sum[0]`、`sum[1]` 等相邻元素位于同一缓存行，会引发<strong>伪共享（False Sharing）</strong>降低性能！
 - **修正方案 B（最佳实践）：`reduction` 规约子句**：
 ```c
 double sum = 0.0;
@@ -921,7 +949,7 @@ for (int i = 0; i < num_steps; i++) {
 
 #### 监听协议（Snooping Protocol，写无效 Write-Invalidate）
 
-所有缓存控制器持续**监听（Snoop）**共享总线上的内存事务：
+所有缓存控制器持续<strong>监听（Snoop）</strong>共享总线上的内存事务：
 - 若监听到其他核心发起**读请求**且本缓存有副本：保持共享（若本副本是脏数据则负责提供最新数据）；
 - 若监听到其他核心发起**写请求**且本缓存有副本：**立即将本缓存的副本标记为无效（Invalidate）**；
 - 这样允许多个核心同时并发只读共享，同时保证写入核心拥有**独占权（Exclusive Access）**。

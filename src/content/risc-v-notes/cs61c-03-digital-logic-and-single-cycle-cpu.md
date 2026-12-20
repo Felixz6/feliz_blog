@@ -30,7 +30,7 @@ category: "tech"
 
 ![导线束表示多位信号](/blog-assets/cs61c/sds-intro/binary-rep-signals.webp)
 
-- **晶体管（Transistors）**：半导体器件，用于放大或**开关（Switch）**电信号，将导线拉高到高电压（$V_{dd}$）或拉低到地（GND）。晶体管可以组合构成执行逻辑运算的电路和存储状态的电路。
+- **晶体管（Transistors）**：半导体器件，用于放大或<strong>开关（Switch）</strong>电信号，将导线拉高到高电压（$V_{dd}$）或拉低到地（GND）。晶体管可以组合构成执行逻辑运算的电路和存储状态的电路。
 
 #### 数字电路的五种等价表示（以 NAND 门为例）
 
@@ -48,7 +48,7 @@ category: "tech"
 
 ### 1.3 同步数字系统的定义与两大电路类型
 
-**同步数字系统（Synchronous Digital System, SDS）**的定义包含两层含义：
+<strong>同步数字系统（Synchronous Digital System, SDS）</strong>的定义包含两层含义：
 
 - **同步（Synchronous）**：所有操作由一个中央**时钟（Clock）**统一协调。时钟是系统的“心跳”，两次心跳之间的时间间隔称为一个**时钟周期（Clock Cycle）**。时钟信号表现为周期性在 `0` 和 `1` 之间振荡的方波（Square Wave），现代处理器通常工作在 3–4 GHz。
   - *对比*：异步系统（Asynchronous Systems）需要在模块间局部协调通信，设计与调试困难得多；模拟电路（Analog Circuits）使用连续电压/电流表示数值。
@@ -61,7 +61,7 @@ category: "tech"
    - **无记忆（Stateless / No Memory）**：输出仅是当前输入的纯数学函数 $y = f(x)$，不依赖历史输入，也不产生副作用。输入变化后经过一定传播延迟，输出随之变化。
    - 处理器中所有算术逻辑运算、PC 递增、分支判断、目标地址计算等都由组合逻辑完成（除缓存外，芯片大部分面积被组合逻辑占据）。
 2. **状态元件 / 存储电路（State Elements / Memory Circuits）**：
-   - 能够**记住（Store）**输入信息，即使输入随后发生变化也能保持所存的值。
+   - 能够<strong>记住（Store）</strong>输入信息，即使输入随后发生变化也能保持所存的值。
    - 核心元件是**寄存器（Registers）**，由时钟信号控制何时采样更新。
 
 ---
@@ -83,7 +83,7 @@ category: "tech"
 
 #### 功能完备集与通用门（Universal Gates）
 
-实现任意组合逻辑函数**并不需要**上述全部逻辑门，以下任一子集都是**功能完备（Functionally Complete）**的：
+实现任意组合逻辑函数**并不需要**上述全部逻辑门，以下任一子集都是<strong>功能完备（Functionally Complete）</strong>的：
 
 - 仅使用 `{AND, NOT}`
 - 仅使用 `{OR, NOT}`
@@ -144,14 +144,18 @@ category: "tech"
 
 > **关键考点提醒**：
 > - **或对与的分配律** $x + yz = (x + y)(x + z)$ 在普通算术中不成立，但在布尔代数中成立！证明如下：
->   $$(x + y)(x + z) = x \cdot x + xz + xy + yz = x + xy + xz + yz = x + x(y + z) + yz = x + yz$$
+>   $$
+>   (x + y)(x + z) = x \cdot x + xz + xy + yz = x + xy + xz + yz = x + x(y + z) + yz = x + yz
+>   $$
 > - **德摩根定律**：将取反符号“分配”到每个变量上，同时将运算符 AND/OR 互换。
 
 #### 布尔代数的两大用途
 
 1. **电路化简（Simplify Circuits）**：化简布尔表达式可直接减少逻辑门和晶体管数量，降低成本与功耗。
    - **例**：原电路 $y = ab + a + c$（3 个门）可化简为：
-     $$y = ab + a + c = a(b + 1) + c = a(1) + c = a + c$$
+     $$
+     y = ab + a + c = a(b + 1) + c = a(1) + c = a + c
+     $$
      只需 1 个 OR 门！
 2. **电路验证（Verify Circuits）**：验证两个电路或方程是否等价，方法包括**穷举真值表法**或**布尔代数推导法**。
 
@@ -175,7 +179,7 @@ category: "tech"
 
 1. 找出真值表中所有输出为 `1` 的行，每一行对应一个**乘积项（Product / AND Term，又称最小项 Minterm）**。
 2. 每个乘积项包含**全部输入变量**（原变量或反变量）：该行中变量为 `1` 则写原变量，为 `0` 则写反变量（取补）。
-3. 将所有乘积项用**或（OR / $+$）**连接起来。（不考虑交换律/结合律时，SOP 标准型是唯一的。）
+3. 将所有乘积项用<strong>或（OR / $+$）</strong>连接起来。（不考虑交换律/结合律时，SOP 标准型是唯一的。）
 
 #### 完整设计例题 1：真值表 $\rightarrow$ SOP $\rightarrow$ 化简 $\rightarrow$ 电路图
 
@@ -193,13 +197,17 @@ category: "tech"
 | 1 | 1 | 1 | 0 | — |
 
 1. **写出 SOP 标准型**：
-   $$y = \overline{a}\overline{b}\overline{c} + \overline{a}\overline{b}c + a\overline{b}\overline{c} + ab\overline{c}$$
+   $$
+   y = \overline{a}\overline{b}\overline{c} + \overline{a}\overline{b}c + a\overline{b}\overline{c} + ab\overline{c}
+   $$
 2. **用布尔定律化简**：
-   $$\begin{aligned}
+   $$
+   \begin{aligned}
    y &= \overline{a}\overline{b}(\overline{c} + c) + a\overline{c}(\overline{b} + b) && \text{（分配律）} \\
      &= \overline{a}\overline{b}(1) + a\overline{c}(1) && \text{（互补律 } x + \overline{x} = 1\text{）} \\
      &= \overline{a}\overline{b} + a\overline{c} && \text{（恒等律 } x \cdot 1 = x\text{）}
-   \end{aligned}$$
+   \end{aligned}
+   $$
 3. **画出门级电路图**：
 
 ![SOP 化简后的门级电路图](/blog-assets/cs61c/sds-combinational-logic/sum-product-example.webp)
@@ -207,16 +215,20 @@ category: "tech"
 #### 完整设计例题 2：三输入多数表决电路（Majority Circuit）验证
 
 三输入多数表决电路（至少两个输入为 1 时输出 1）的 SOP 标准型为：
-$$y = \overline{a}bc + a\overline{b}c + ab\overline{c} + abc$$
+$$
+y = \overline{a}bc + a\overline{b}c + ab\overline{c} + abc
+$$
 
 利用幂等律（复制 $abc$ 项）化简验证其等价于 $y = ab + bc + ac$：
-$$\begin{aligned}
+$$
+\begin{aligned}
 y &= (\overline{a}bc + abc) + a\overline{b}c + ab\overline{c} + abc && \text{（幂等律 } x = x + x\text{）} \\
   &= (\overline{a} + a)bc + a\overline{b}c + ab\overline{c} + abc && \text{（分配律）} \\
   &= bc + (a\overline{b}c + abc) + ab\overline{c} + abc && \text{（互补律 + 幂等律）} \\
   &= bc + a(\overline{b} + b)c + ab(\overline{c} + c) && \text{（分配律）} \\
   &= bc + ac + ab && \text{（互补律 + 恒等律）}
-\end{aligned}$$
+\end{aligned}
+$$
 
 ![三输入多数表决电路：y = ab + bc + ac](/blog-assets/cs61c/sds-combinational-logic/majority-circuit.webp)
 
@@ -241,7 +253,7 @@ y &= (\overline{a}bc + abc) + a\overline{b}c + ab\overline{c} + abc && \text{（
 - **电平恢复特性（Restoration Property）**：数字电路对微小电压偏差具有鲁棒性——即使输入电压未完全达到理想高低电平，门电路也会将其还原为标准的高/低电平输出，因此误差不会在级联电路中累积。
 - **总线波形（Bus Waveform）**：多根导线组成的总线在波形图中用交叉带表示状态切换，封闭区间内标出该时刻的数值（如十六进制）。
 - **同步数字系统的一般模型（General Model of SDS）**：
-  - 由若干**组合逻辑块（CL Blocks）**与**寄存器（Registers）**交替连接而成；
+  - 由若干<strong>组合逻辑块（CL Blocks）</strong>与<strong>寄存器（Registers）</strong>交替连接而成；
   - 寄存器之间可直接背靠背连接，组合逻辑块也可背靠背连接；反馈（Feedback）是可选的；
   - **时钟信号只连接到寄存器的时钟输入端**，组合逻辑块无状态且不接时钟。
 
@@ -249,7 +261,7 @@ y &= (\overline{a}bc + abc) + a\overline{b}c + ab\overline{c} + abc && \text{（
 
 ### 3.2 寄存器与 D 触发器（Registers & Flip-Flops）
 
-**寄存器（Register）**是核心状态元件：
+<strong>寄存器（Register）</strong>是核心状态元件：
 
 - 在 `LOAD`（或直接用 `CLK`）控制下采样输入 `D` 并保持输出 `Q`；在两次采样之间，无论输入 `D` 如何变化，输出 `Q` 都保持不变。
 - 一个 $n$ 位寄存器由 **$n$ 个并行的 1 位 D 型边沿触发器（Edge-Triggered D-Type Flip-Flop, FF）** 构成，共享同一个时钟信号 `CLK`（每个 FF 约 10 个晶体管）。
@@ -283,17 +295,21 @@ y &= (\overline{a}bc + abc) + a\overline{b}c + ab\overline{c} + abc && \text{（
 
 #### 1. 关键路径与最大时钟频率（建立时间约束 / 最长路径）
 
-**关键路径（Critical Path）**：电路中从任意寄存器（触发器）输出到任意寄存器（触发器）输入之间，**延迟最大（最坏情况）**的路径。
+**关键路径（Critical Path）**：电路中从任意寄存器（触发器）输出到任意寄存器（触发器）输入之间，<strong>延迟最大（最坏情况）</strong>的路径。
 
 ![寄存器到寄存器的关键路径时序预算](/blog-assets/cs61c/sds-state/critical-path.webp)
 
 最小允许时钟周期 $T_{\min}$ 必须大于等于关键路径总延迟：
 
-$$T_{\text{clk}} \ge T_{\min} = t_{\text{clk-to-q}} + t_{\text{CL, max}} + t_{\text{setup}}$$
+$$
+T_{\text{clk}} \ge T_{\min} = t_{\text{clk-to-q}} + t_{\text{CL, max}} + t_{\text{setup}}
+$$
 
 其中 $t_{\text{CL, max}}$ 是所有“寄存器 $\rightarrow$ 寄存器”路径中的**最大组合逻辑延迟**。最大时钟频率（Maximum Clock Frequency）为最小周期的倒数：
 
-$$f_{\max} = \frac{1}{T_{\min}}$$
+$$
+f_{\max} = \frac{1}{T_{\min}}
+$$
 
 > 常用单位换算：$1\text{ s} = 10^3\text{ ms} = 10^6\ \mu\text{s} = 10^9\text{ ns} = 10^{12}\text{ ps}$；
 > $1 / (1\text{ ns}) = 1\text{ GHz}$，$1 / (1\text{ ps}) = 1000\text{ GHz} = 1\text{ THz}$。
@@ -304,7 +320,9 @@ $$f_{\max} = \frac{1}{T_{\min}}$$
 
 因此，电路中**所有**“寄存器 $\rightarrow$ 寄存器”路径都必须满足**最短路径（最好情况）约束**：
 
-$$t_{\text{clk-to-q}} + t_{\text{CL, min}} \ge t_{\text{hold}}$$
+$$
+t_{\text{clk-to-q}} + t_{\text{CL, min}} \ge t_{\text{hold}}
+$$
 
 其中 $t_{\text{CL, min}}$ 是两寄存器之间**最短的组合逻辑延迟**（若是背靠背直连则为 0）。
 - **如何修复保持时间违例？** 不能通过降低时钟频率（拉长周期）来解决！因为保持时间违例只与上升沿刚过后的瞬间有关，与时钟周期无关。必须**在最短路径的组合逻辑中人为插入缓冲器/延迟**，以增大 $t_{\text{CL, min}}$。
@@ -318,14 +336,18 @@ $$t_{\text{clk-to-q}} + t_{\text{CL, min}} \ge t_{\text{hold}}$$
 > **解答**：
 > 1. 找出从输入寄存器到输出寄存器的最长组合逻辑路径：图中黄色高亮路径依次经过 **3 个 AND 门**（尽管电路总共有 4 个 AND 门，但最长串联路径只经过 3 个）。
 > 2. 计算关键路径延迟：
->    $$T_{\min} = t_{\text{clk-to-q}} + 3 \times t_{\text{AND}} + t_{\text{setup}} = 1\text{ ns} + 3\text{ ns} + 1\text{ ns} = 5\text{ ns}$$
+>    $$
+>    T_{\min} = t_{\text{clk-to-q}} + 3 \times t_{\text{AND}} + t_{\text{setup}} = 1\text{ ns} + 3\text{ ns} + 1\text{ ns} = 5\text{ ns}
+>    $$
 > 3. 计算最大时钟频率：
->    $$f_{\max} = \frac{1}{5 \times 10^{-9}\text{ s}} = 0.2 \times 10^9\text{ Hz} = 200\text{ MHz}$$
+>    $$
+>    f_{\max} = \frac{1}{5 \times 10^{-9}\text{ s}} = 0.2 \times 10^9\text{ Hz} = 200\text{ MHz}
+>    $$
 > 4. （附检查保持时间）：最短路径也至少经过 1 个 AND 门，$t_{\text{clk-to-q}} + t_{\text{CL, min}} = 1 + 1 = 2\text{ ns} \ge t_{\text{hold}} = 1\text{ ns}$，无保持时间违例。
 
 ### 3.4 有限状态机（Finite State Machines, FSM）
 
-**有限状态机（FSM）**由一组**输入（Inputs）**、一组**输出（Outputs）**和有限个**状态（States）**组成（常用于硬件缓存控制器、序列检测器等）。
+**有限状态机（FSM）**由一组**输入（Inputs）**、一组<strong>输出（Outputs）</strong>和有限个<strong>状态（States）</strong>组成（常用于硬件缓存控制器、序列检测器等）。
 
 - 每个状态用圆圈表示，初始状态标有“Start”或单箭头指向。
 - 状态之间的有向边（转移弧）按 `输入/输出`（`input/output`）标注；指向自身的弧称为**自环（Self-loop）**，表示状态不变（但仍可改变输出）。
@@ -376,7 +398,9 @@ $$t_{\text{clk-to-q}} + t_{\text{CL, min}} \ge t_{\text{hold}}$$
   - 吞吐率（Throughput）：$1 / T_{\text{non-pipe}}$
 - **两级流水线（Pipelined）**：在加法器与移位器之间插入寄存器 `reg2`。第 1 周期做加法、第 2 周期做移位；当旧数据进入移位器时，新数据可以同时进入空闲的加法器，因此**依然每个周期都可以接收一组新输入**！
   - 关键路径延迟（最小周期）：
-    $$T_{\text{pipe}} = \max\big\{ t_{\text{clk-to-q}} + t_{\text{add}} + t_{\text{setup}},\; t_{\text{clk-to-q}} + t_{\text{shift}} + t_{\text{setup}} \big\}$$
+    $$
+    T_{\text{pipe}} = \max\big\{ t_{\text{clk-to-q}} + t_{\text{add}} + t_{\text{setup}},\; t_{\text{clk-to-q}} + t_{\text{shift}} + t_{\text{setup}} \big\}
+    $$
   - 单次任务延迟（Latency）：需要 2 个周期，总绝对时间（约 $2 \times T_{\text{pipe}}$，且额外多了一次寄存器的 $t_{\text{clk-to-q}} + t_{\text{setup}}$ 开销）**不会变好，反而略有增加**。
   - 吞吐率（Throughput）：$1 / T_{\text{pipe}}$，由于时钟周期大幅缩短，单位时间产出结果数显著提高。
 
@@ -388,7 +412,7 @@ $$t_{\text{clk-to-q}} + t_{\text{CL, min}} \ge t_{\text{hold}}$$
 
 ### 4.1 多路选择器（Data Multiplexors, MUX）
 
-**多路选择器（MUX / Selector）**用于从多个数据源中选择一路输出。
+<strong>多路选择器（MUX / Selector）</strong>用于从多个数据源中选择一路输出。
 
 - 一个 **$n$ 位宽、$K$ 选 1（$K$-to-1）MUX**：
   - 有 $K$ 个数据输入（每个宽度为 $n$ 位）；
@@ -399,7 +423,9 @@ $$t_{\text{clk-to-q}} + t_{\text{CL, min}} \ge t_{\text{hold}}$$
 #### 1 位 2 选 1 MUX 的实现
 
 功能定义：$s = 0$ 时 $y = a$，$s = 1$ 时 $y = b$。由 8 行真值表写出 SOP 并化简：
-$$y = \overline{s}a\overline{b} + \overline{s}ab + s\overline{a}b + sab = \overline{s}a + sb$$
+$$
+y = \overline{s}a\overline{b} + \overline{s}ab + s\overline{a}b + sab = \overline{s}a + sb
+$$
 
 ![1 位 2 选 1 MUX 门级电路](/blog-assets/cs61c/sds-blocks/mux-2-circuit.webp)
 
@@ -448,7 +474,9 @@ $$y = \overline{s}a\overline{b} + \overline{s}ab + s\overline{a}b + sab = \overl
 
 因此，**有符号溢出检测公式**极为简洁：
 
-$$\text{overflow}_{\text{signed}} = c_n \oplus c_{n-1}$$
+$$
+\text{overflow}_{\text{signed}} = c_n \oplus c_{n-1}
+$$
 
 ![2 位有符号加法溢出表](/blog-assets/cs61c/sds-blocks/2bit-add-overflow-table.webp)
 
@@ -494,7 +522,7 @@ $$\text{overflow}_{\text{signed}} = c_n \oplus c_{n-1}$$
 - **数据通路（Datapath，“肌肉”）**：执行运算和在状态元件之间搬运数据的硬件（PC、IMEM、RegFile、ImmGen、BranchComp、ALU、DMEM、MUX 等）。
 - **控制器 / 控制逻辑（Control，“大脑”）**：根据当前指令位（以及分支比较器结果）生成全部控制信号，指挥数据通路完成指定操作。
 
-**单周期处理器（Single-Cycle Processor）**的核心工作机制：
+<strong>单周期处理器（Single-Cycle Processor）</strong>的核心工作机制：
 - **每个时钟周期完整执行一条指令**（从取指到更新 PC、写回寄存器/内存）。
 - 在周期内，状态元件的当前输出驱动组合逻辑，组合逻辑的输出在下一个时钟上升沿的建立时间之前稳定；在**时钟上升沿**，所有需要更新的状态元件（PC、RegFile、DMEM）同时采样更新，进入下一条指令。
 - 硬件天然并行：所有组合逻辑单元每个周期都在同时工作（即使某条指令用不到它们的输出，也只是被 MUX 或写使能信号屏蔽）。
@@ -526,7 +554,7 @@ $$\text{overflow}_{\text{signed}} = c_n \oplus c_{n-1}$$
 
 #### 1. 状态元件（State Elements）读写时序特性汇总
 
-> **考试极易踩坑点**：在单周期 CPU 中，为了在一个周期内完成全部五阶段，**所有“读”操作（IMEM 读、RegFile 读、DMEM 读）都表现为组合逻辑（异步读，不接时钟触发，地址有效后经访问延迟即输出）**；只有**“写”操作（PC 写、RegFile 写、DMEM 写）是时钟上升沿触发的（Synchronous Edge-Triggered Write）**！
+> **考试极易踩坑点**：在单周期 CPU 中，为了在一个周期内完成全部五阶段，**所有“读”操作（IMEM 读、RegFile 读、DMEM 读）都表现为组合逻辑（异步读，不接时钟触发，地址有效后经访问延迟即输出）**；只有<strong>“写”操作（PC 写、RegFile 写、DMEM 写）是时钟上升沿触发的（Synchronous Edge-Triggered Write）</strong>！
 
 | 部件 | 关键输入信号 | 关键输出信号 | 读行为 | 写行为（上升沿触发） |
 | :--- | :--- | :--- | :--- | :--- |
@@ -539,7 +567,7 @@ $$\text{overflow}_{\text{signed}} = c_n \oplus c_{n-1}$$
 
 #### 2. 立即数生成器（Immediate Generator, `ImmGen`）
 
-`ImmGen` 是纯组合逻辑块，输入 32 位指令 `inst` 和 3 位控制信号 `ImmSel`，输出经过位重排和**符号扩展（Sign-Extension）**后的 32 位立即数 `imm`：
+`ImmGen` 是纯组合逻辑块，输入 32 位指令 `inst` 和 3 位控制信号 `ImmSel`，输出经过位重排和<strong>符号扩展（Sign-Extension）</strong>后的 32 位立即数 `imm`：
 
 | 格式类型 | `ImmSel`（项目默认） | `imm[31:20]` | `imm[19:12]` | `imm[11]` | `imm[10:5]` | `imm[4:1]` | `imm[0]` |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -614,7 +642,7 @@ $$\text{overflow}_{\text{signed}} = c_n \oplus c_{n-1}$$
 ![接入 DMEM 与 WBSel MUX 支持 Load/Store](/blog-assets/cs61c/datapath/lw-new-blocks.webp)
 
 > **补充：部分字加载与存储（Partial Load / Partial Store，课程项目细节）**
-> - DMEM 硬件按**字对齐（Word-Aligned，地址为 4 的倍数）**访问，会自动将地址低 2 位清零后一次性读/写 4 字节（且假设访问不跨字边界：`lw`/`sw` 末两位 `00`；`lh`/`sh` 末两位 `00/01/10`；`lb`/`sb` 任意）。
+> - DMEM 硬件按<strong>字对齐（Word-Aligned，地址为 4 的倍数）</strong>访问，会自动将地址低 2 位清零后一次性读/写 4 字节（且假设访问不跨字边界：`lw`/`sw` 末两位 `00`；`lh`/`sh` 末两位 `00/01/10`；`lb`/`sb` 任意）。
 > - **Partial Load**：DMEM 读出完整 32 位字后，根据指令类型和原始 `MemAddress[1:0]` 截取对应 8 位或 16 位并进行符号扩展（`lb`/`lh`）或零扩展（`lbu`/`lhu`）。
 > - **Partial Store**：根据 `MemAddress[1:0]` 将 `DataFromReg` 的低 8 位（`sb`）或低 16 位（`sh`）移位对齐到对应字节槽，并生成 4 位**字节写掩码（`MemWriteMask`）**（如 `sb` 写第 3 字节时掩码为 `1000`；非 store 指令即 `MemWEn=0` 时掩码必须为 `0000`；store 不做符号扩展）。
 
@@ -713,9 +741,13 @@ $$\text{overflow}_{\text{signed}} = c_n \oplus c_{n-1}$$
 2. **纯组合逻辑门方案（真实芯片常用，面积更小、速度更快）**：
    - 直接对控制信号真值表用 SOP 与布尔代数化简为门电路（现代芯片由逻辑综合工具自动完成）。
    - *例 1*：识别 R 型指令（`opcode = 0110011`，看高 5 位 `inst[6:2] = 01100`）：
-     $$\text{R-Type} = \overline{\texttt{inst}[6]} \cdot \texttt{inst}[5] \cdot \texttt{inst}[4] \cdot \overline{\texttt{inst}[3]} \cdot \overline{\texttt{inst}[2]}$$
+     $$
+     \text{R-Type} = \overline{\texttt{inst}[6]} \cdot \texttt{inst}[5] \cdot \texttt{inst}[4] \cdot \overline{\texttt{inst}[3]} \cdot \overline{\texttt{inst}[2]}
+     $$
    - *例 2*：生成 `BrUn`（B 型指令 `inst[6:2] = 11000` 且 `funct3` 为无符号 `bltu=110` 或 `bgeu=111`，共同特征是 `inst[13] = 1`）：
-     $$\texttt{BrUn} = (\texttt{inst}[6] \cdot \texttt{inst}[5] \cdot \overline{\texttt{inst}[4]} \cdot \overline{\texttt{inst}[3]} \cdot \overline{\texttt{inst}[2]}) \cdot \texttt{inst}[13]$$
+     $$
+     \texttt{BrUn} = (\texttt{inst}[6] \cdot \texttt{inst}[5] \cdot \overline{\texttt{inst}[4]} \cdot \overline{\texttt{inst}[3]} \cdot \overline{\texttt{inst}[2]}) \cdot \texttt{inst}[13]
+     $$
 
 ![ROM + 分支判定组合逻辑控制器结构](/blog-assets/cs61c/datapath/control-design.webp)
 
@@ -736,11 +768,15 @@ $$\text{overflow}_{\text{signed}} = c_n \oplus c_{n-1}$$
   - PC 更新环：$t_{\text{clk-to-q}} + t_{\text{add}} + t_{\text{mux}} + t_{\text{setup}}$
   - ALU 写回环：$t_{\text{clk-to-q}} + t_{\text{IMEM}} + t_{\text{RegFile}} + t_{\text{mux}} + t_{\text{ALU}} + t_{\text{mux}} + t_{\text{setup}}$
   显然 ALU 写回环更长，故：
-  $$T_{\text{add}} = t_{\text{clk-to-q}} + t_{\text{IMEM}} + t_{\text{RegFile}} + 2 \cdot t_{\text{mux}} + t_{\text{ALU}} + t_{\text{setup}}$$
+  $$
+  T_{\text{add}} = t_{\text{clk-to-q}} + t_{\text{IMEM}} + t_{\text{RegFile}} + 2 \cdot t_{\text{mux}} + t_{\text{ALU}} + t_{\text{setup}}
+  $$
 
 - **例题 2：`lw` 指令的关键路径（全 CPU 最慢！）**
   `ID` 阶段中 RegFile 读出 `R[rs1]` 与 `ImmGen` 生成 `imm` **并行进行**，取二者较大值 $\max\{t_{\text{RegFile}}, t_{\text{Imm}}\}$；随后依次经过 `ASel/BSel` MUX $\rightarrow$ ALU 算地址 $\rightarrow$ DMEM 读数据 $\rightarrow$ `WBSel` MUX $\rightarrow$ RegFile 建立时间：
-  $$T_{\text{lw}} = t_{\text{clk-to-q}} + t_{\text{IMEM}} + \max\{t_{\text{RegFile}}, t_{\text{Imm}}\} + t_{\text{ALU}} + t_{\text{DMEM}} + 2 \cdot t_{\text{mux}} + t_{\text{setup}}$$
+  $$
+  T_{\text{lw}} = t_{\text{clk-to-q}} + t_{\text{IMEM}} + \max\{t_{\text{RegFile}}, t_{\text{Imm}}\} + t_{\text{ALU}} + t_{\text{DMEM}} + 2 \cdot t_{\text{mux}} + t_{\text{setup}}
+  $$
 
 - **例题 3：`beq` 指令的关键路径（原稿思考题推导）**
   `beq` 不访问 DMEM 也不写回 RegFile，唯一需要更新的状态元件是 **PC**。到达 `PCSel` MUX 输入端的并行路径有三条：
@@ -748,7 +784,9 @@ $$\text{overflow}_{\text{signed}} = c_n \oplus c_{n-1}$$
   2. 分支目标地址路径（数据端）：$t_{\text{IMEM}} + t_{\text{Imm}} + t_{\text{mux}} + t_{\text{ALU}}$
   3. 分支判断路径（控制端 `PCSel`）：$t_{\text{IMEM}} + \max\{t_{\text{RegFile}}, t_{\text{ctrl}}\} + t_{\text{BrComp}} + t_{\text{BranchCtrl}}$（若忽略控制门延迟，即 $t_{\text{IMEM}} + t_{\text{RegFile}} + t_{\text{BrComp}}$）
   三者汇聚于 `PCSel` MUX 后再经 $t_{\text{mux}} + t_{\text{setup}}$ 写入 PC，因此：
-  $$T_{\text{beq}} = t_{\text{clk-to-q}} + \max\Big\{ t_{\text{add}},\; t_{\text{IMEM}} + t_{\text{Imm}} + t_{\text{mux}} + t_{\text{ALU}},\; t_{\text{IMEM}} + t_{\text{RegFile}} + t_{\text{BrComp}} + t_{\text{BranchCtrl}} \Big\} + t_{\text{mux}} + t_{\text{setup}}$$
+  $$
+  T_{\text{beq}} = t_{\text{clk-to-q}} + \max\Big\{ t_{\text{add}},\; t_{\text{IMEM}} + t_{\text{Imm}} + t_{\text{mux}} + t_{\text{ALU}},\; t_{\text{IMEM}} + t_{\text{RegFile}} + t_{\text{BrComp}} + t_{\text{BranchCtrl}} \Big\} + t_{\text{mux}} + t_{\text{setup}}
+  $$
 
 #### 2. 粗略五阶段简化定时模型（P&H 经典例题）
 
@@ -776,8 +814,10 @@ $$\text{overflow}_{\text{signed}} = c_n \oplus c_{n-1}$$
 
 > **单周期 CPU 性能瓶颈结论**：
 > - 尽管 `beq` 只需 500 ps、每个单阶段最多只占 200 ps，但单周期 CPU 的时钟周期必须设为最慢指令（`lw`）的耗时 **$T = 800\text{ ps}$**，最高主频仅为：
->   $$f_{\max} = \frac{1}{800 \times 10^{-12}\text{ s}} = 1.25\text{ GHz}$$
-> - 而且在每个周期的大部分时间里，多数硬件单元处于空闲状态（例如取指完成后 IMEM 在剩余 600 ps 里都在闲置）。这正是后续引入**流水线（Pipelining）**的直接动机。
+>   $$
+>   f_{\max} = \frac{1}{800 \times 10^{-12}\text{ s}} = 1.25\text{ GHz}
+>   $$
+> - 而且在每个周期的大部分时间里，多数硬件单元处于空闲状态（例如取指完成后 IMEM 在剩余 600 ps 里都在闲置）。这正是后续引入<strong>流水线（Pipelining）</strong>的直接动机。
 
 ---
 

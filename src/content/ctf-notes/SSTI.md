@@ -41,13 +41,13 @@ order: 3
 - 报错页、404 页面、站内搜索结果页
 - 导出（PDF/HTML）、打印预览、分享链接页
 
-**小技巧：**不仅看参数，Header 也常进模板：`User-Agent / Referer / X-Forwarded-For`（CTF里很爱出）。
+<strong>小技巧：</strong>不仅看参数，Header 也常进模板：`User-Agent / Referer / X-Forwarded-For`（CTF里很爱出）。
 
 ------
 
 ## ② 证明是否进了模板（最小回显探测）
 
-先做**“无害算术”**验证：看它到底是“原样输出”还是“被计算”。
+先做<strong>“无害算术”</strong>验证：看它到底是“原样输出”还是“被计算”。
 
 常见探测组合（一次多试几种语法）：
 
@@ -86,7 +86,7 @@ order: 3
   - Jinja/Twig 常见：`{% if 1 %}a{% endif %}`
   - Java系（Freemarker/Velocity）常见：`${...}`、`#set(...)`
 
-**CTF经验：**报错页里出现 `jinja2 / twig / freemarker / velocity / smarty / handlebars / ejs` 这些关键词，基本就定了。
+<strong>CTF经验：</strong>报错页里出现 `jinja2 / twig / freemarker / velocity / smarty / handlebars / ejs` 这些关键词，基本就定了。
 
 ------
 
