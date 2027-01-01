@@ -41,6 +41,8 @@ test("article layout includes reading toolbar controls and lazy runtime wiring",
   assert.match(articleLayout, /data-reading-copy-link/);
   assert.match(pagesCss, /html\[data-reading-focus="1"\]/);
   assert.match(layoutRuntime, /article-reading-toolbar\.mjs/);
+  const toolbarRuntime = read("../src/themes/fuyukawa-kagari/lib/article-reading-toolbar.mjs");
+  assert.match(toolbarRuntime, /target\.closest\("button\[data-reading-font\]"\)/);
 });
 
 test("base layout exposes visible pure mode toggle and lazy Ctrl/Cmd+K command palette", () => {

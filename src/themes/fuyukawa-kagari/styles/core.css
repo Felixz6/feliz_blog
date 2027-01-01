@@ -3084,6 +3084,9 @@ body[data-fuyukawa] .pure-mode-toggle {
   transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
 }
 body[data-fuyukawa] .pure-mode-toggle svg { width: 18px; height: 18px; }
+body[data-fuyukawa] .pure-mode-toggle .pure-icon-off { display: none; }
+body[data-fuyukawa] .pure-mode-toggle[aria-pressed="true"] .pure-icon-fx { display: none; }
+body[data-fuyukawa] .pure-mode-toggle[aria-pressed="true"] .pure-icon-off { display: block; }
 body[data-fuyukawa] .pure-mode-toggle:hover,
 body[data-fuyukawa] .pure-mode-toggle:focus-visible {
   border-color: var(--rose);

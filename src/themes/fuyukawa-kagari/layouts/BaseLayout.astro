@@ -111,8 +111,9 @@ const formatInitialElapsed = (start: Date, mode: "minute" | "days") => {
         <div class="scroll-progress-fill"></div>
       </div>
     </div>
-    <button type="button" class="pure-mode-toggle" data-pure-mode-toggle aria-pressed="false" aria-label="切换纯净模式" title="纯净模式：关（关闭樱花与视差）">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+    <button type="button" class="pure-mode-toggle" data-pure-mode-toggle aria-pressed="false" aria-label="切换纯净模式" title="纯净模式：关（点击关闭樱花与视差特效）">
+      <svg class="pure-icon-fx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg>
+      <svg class="pure-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.6 4.3M19 10l-3.4 1.3M12 17l-1.9-5.1L5 10l3.7-1.4"/><path d="M3 3l18 18"/></svg>
     </button>
     <div class="pure-mode-toast" data-pure-mode-toast role="status" aria-live="polite" hidden></div>
     <button type="button" class="back-to-top" data-back-to-top data-visible="false" aria-label="回到顶部" title="回到顶部">

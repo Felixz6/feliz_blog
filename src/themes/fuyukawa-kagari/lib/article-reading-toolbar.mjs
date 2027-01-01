@@ -70,7 +70,7 @@ export function installArticleReadingToolbar(documentRef = document, windowRef =
     const target = event.target instanceof Element ? event.target : null;
     if (!target) return;
 
-    const fontBtn = target.closest("[data-reading-font]");
+    const fontBtn = target.closest("button[data-reading-font]");
     if (fontBtn instanceof HTMLElement) {
       const next = fontBtn.dataset.readingFont ?? "md";
       writeSavedSize(next);
