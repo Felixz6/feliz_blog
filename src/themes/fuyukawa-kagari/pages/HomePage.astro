@@ -126,13 +126,25 @@ const initialHomeTime = new Intl.DateTimeFormat("zh-CN", {
         <small>anime notes / tiny toys / dev memo</small>
       </div>
       <div class="home-signal-card" role="group" aria-label="Local signal">
-        <p data-home-date>{initialHomeDate}</p>
+        <div class="home-signal-head">
+          <p data-home-date>{initialHomeDate}</p>
+          <span class="home-night-badge" data-home-night-badge hidden>该睡觉啦</span>
+        </div>
         <strong data-home-time>{initialHomeTime}</strong>
+        <div class="home-day-progress" aria-label="今日进度">
+          <div class="home-day-progress-meta">
+            <span>今日进度</span>
+            <span data-home-day-progress-text>--%</span>
+          </div>
+          <div class="home-day-progress-track" aria-hidden="true">
+            <div class="home-day-progress-fill" data-home-day-progress-fill></div>
+          </div>
+        </div>
       </div>
       <div class="home-welcome-bubble">
         <span aria-hidden="true">“</span>
-        <strong>哇，你终于回来了～</strong>
-        <p>喜欢的故事、偶然的灵感，还有今天想分享的小事。</p>
+        <strong data-home-greeting-title>哇，你终于回来了～</strong>
+        <p data-home-greeting-line>喜欢的故事、偶然的灵感，还有今天想分享的小事。</p>
         <span aria-hidden="true">”</span>
       </div>
     </section>

@@ -127,6 +127,19 @@ const createRadioPlayer = (document, window) => {
       };
     };
 
+    const emitMusicState = () => {
+      const currentTrack = player.tracks[player.index];
+      window.dispatchEvent?.(new window.CustomEvent("feliz:music-state", {
+        detail: {
+          playing: !audio.paused,
+          title: currentTrack?.title ?? "Music",
+          currentTime: audio.currentTime || 0,
+          duration: audio.duration || 0,
+          lrc: currentTrack?.lrc ?? ""
+        }
+      }));
+    };
+
     const updateMusicProgressUi = () => {
       const { seek, current, duration } = player.elements;
       if (current) current.textContent = formatAudioTime(audio.currentTime);
@@ -136,6 +149,7 @@ const createRadioPlayer = (document, window) => {
         seek.value = String(progress || 0);
       }
       if (seek) seek.style.setProperty("--range-fill", `${seek.value}%`);
+      if (!audio.paused) emitMusicState();
     };
 
     const updateMusicUi = () => {
@@ -157,6 +171,7 @@ const createRadioPlayer = (document, window) => {
       }
       if (note && player.tracks.length) note.textContent = `${player.index + 1} / ${player.tracks.length}`;
       document.body.classList.toggle("is-music-playing", !audio.paused);
+      emitMusicState();
     };
 
     const loadMusicTrack = (index, { keepTime = 0, autoplay = false, persist = true } = {}) => {

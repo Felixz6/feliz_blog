@@ -34,7 +34,9 @@ export function mountMangaScene(root, win = window, doc = document) {
     removers.push(() => node.removeEventListener(event, callback, options));
   };
   const allowed = () => loaded && !disposed && visible && !doc.hidden && !reduced.matches && pointer.matches
-    && doc.documentElement.dataset.yuimiPerformance !== "lite" && !win.navigator?.connection?.saveData;
+    && doc.documentElement.dataset.yuimiPerformance !== "lite"
+    && doc.documentElement.dataset.pureMode !== "1"
+    && !win.navigator?.connection?.saveData;
   const paint = () => {
     const scroll = clamp((win.scrollY - documentTop) / Math.max(rect.height, 1), 0, 1);
     const offsets = layerOffsets(x, y, scroll);
@@ -85,6 +87,7 @@ export function mountMangaScene(root, win = window, doc = document) {
   listen(pointer, "change", changeMode);
   listen(win, "pagehide", () => stop(true));
   listen(win, "pageshow", changeMode);
+  listen(win, "feliz:pure-mode-change", changeMode);
   const observer = win.IntersectionObserver ? new win.IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     changeMode();
@@ -120,16 +123,31 @@ export function mountMangaScene(root, win = window, doc = document) {
 export function mountAlbum(root) {
   const tabs = [...root.querySelectorAll("[data-album-tab]")];
   const pages = [...root.querySelectorAll("[data-album-page]")];
+  const prevButton = root.querySelector("[data-album-prev]");
+  const stepNextButton = root.querySelector("[data-album-step-next]");
   const handlers = [];
+  let currentIndex = 0;
   const choosePage = (index) => {
-    tabs.forEach((item, i) => item.setAttribute("aria-pressed", String(i === index)));
-    pages.forEach((item, i) => { item.hidden = i !== index; });
+    if (!pages.length) return;
+    currentIndex = (index + pages.length) % pages.length;
+    tabs.forEach((item, i) => item.setAttribute("aria-pressed", String(i === currentIndex)));
+    pages.forEach((item, i) => { item.hidden = i !== currentIndex; });
   };
   tabs.forEach((tab, index) => {
     const choose = () => choosePage(index);
     tab.addEventListener("click", choose);
     handlers.push(() => tab.removeEventListener("click", choose));
   });
+  if (prevButton && pages.length > 1) {
+    const prev = () => choosePage(currentIndex - 1);
+    prevButton.addEventListener("click", prev);
+    handlers.push(() => prevButton.removeEventListener("click", prev));
+  }
+  if (stepNextButton && pages.length > 1) {
+    const next = () => choosePage(currentIndex + 1);
+    stepNextButton.addEventListener("click", next);
+    handlers.push(() => stepNextButton.removeEventListener("click", next));
+  }
   pages.forEach((page, index) => {
     const nextButton = page.querySelector("[data-album-next]");
     if (!nextButton || pages.length < 2) return;
@@ -214,8 +232,18 @@ export function mountArticleToc(root, win = globalThis.window) {
         else break;
       }
       for (const entry of group) {
-        if (entry === active) entry.link.setAttribute("aria-current", "location");
-        else entry.link.removeAttribute("aria-current");
+        const wasActive = entry.link.getAttribute("aria-current") === "location";
+        if (entry === active) {
+          entry.link.setAttribute("aria-current", "location");
+          if (!wasActive) {
+            const container = entry.link.closest?.(".article-toc");
+            if (container && container.scrollHeight > container.clientHeight + 4) {
+              entry.link.scrollIntoView?.({ block: "nearest" });
+            }
+          }
+        } else {
+          entry.link.removeAttribute("aria-current");
+        }
       }
     }
   };

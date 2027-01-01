@@ -111,6 +111,10 @@ const formatInitialElapsed = (start: Date, mode: "minute" | "days") => {
         <div class="scroll-progress-fill"></div>
       </div>
     </div>
+    <button type="button" class="pure-mode-toggle" data-pure-mode-toggle aria-pressed="false" aria-label="切换纯净模式" title="纯净模式：关（关闭樱花与视差）">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+    </button>
+    <div class="pure-mode-toast" data-pure-mode-toast role="status" aria-live="polite" hidden></div>
     <button type="button" class="back-to-top" data-back-to-top data-visible="false" aria-label="回到顶部" title="回到顶部">
       <Icon name="tabler:arrow-up" aria-hidden="true" />
     </button>
@@ -229,6 +233,30 @@ const formatInitialElapsed = (start: Date, mode: "minute" | "days") => {
         </div>
       </footer>
     </div>
+    <div class="lyrics-bar" data-lyrics-bar aria-live="polite" hidden>
+      <span class="lyrics-bar-pill">
+        <span class="lyrics-bar-note" aria-hidden="true">♫</span>
+        <span class="lyrics-bar-text" data-lyrics-text></span>
+        <button type="button" class="lyrics-bar-close" data-lyrics-close aria-label="隐藏歌词条" title="隐藏歌词条">×</button>
+      </span>
+    </div>
+    <nav class="mobile-bottom-dock" data-mobile-bottom-dock aria-label="移动端快捷导航">
+      {
+        navItems.map((item) => (
+          <a href={item.href} data-navigation-tone={item.tone} data-astro-prefetch="tap" aria-current={(item.href === themeHomePath ? Astro.url.pathname === item.href : Astro.url.pathname.startsWith(item.href)) ? "page" : undefined}>
+            <span class="mobile-dock-icon" aria-hidden="true"><Icon name={item.icon} /></span>
+            <span class="mobile-dock-label">{item.hint}</span>
+          </a>
+        ))
+      }
+      <button type="button" class="mobile-dock-music" data-mobile-music-btn aria-label="打开音乐播放器" title="音乐播放器">
+        <span class="mobile-dock-icon" aria-hidden="true">
+          <Icon name="tabler:player-play" />
+          <span class="mobile-dock-music-dot" aria-hidden="true"></span>
+        </span>
+        <span class="mobile-dock-label">音乐</span>
+      </button>
+    </nav>
     <ThemeLongPressMenu />
     {needsMangaRuntime && <MangaRuntime />}
 

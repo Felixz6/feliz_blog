@@ -461,3 +461,171 @@ body[data-fuyukawa] .prose .katex-display {
   overflow-y: hidden;
   padding-block: 4px;
 }
+
+/* Magazine-style article reading toolbar & pure reading focus mode */
+body[data-fuyukawa] .article-reading-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--line);
+}
+body[data-fuyukawa] .reading-font-group,
+body[data-fuyukawa] .reading-action-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+body[data-fuyukawa] .reading-toolbar-caption {
+  font-size: 0.76rem;
+  color: var(--ink-soft);
+  margin-right: 2px;
+}
+body[data-fuyukawa] .reading-font-group button,
+body[data-fuyukawa] .reading-toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid #d7e2ee;
+  background: #ffffffd9;
+  color: var(--ink-soft);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+}
+body[data-fuyukawa] .reading-toolbar-btn svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+body[data-fuyukawa] .reading-font-group button:hover,
+body[data-fuyukawa] .reading-toolbar-btn:hover,
+body[data-fuyukawa] .reading-font-group button:focus-visible,
+body[data-fuyukawa] .reading-toolbar-btn:focus-visible {
+  border-color: var(--rose);
+  color: var(--ink);
+  outline: none;
+}
+body[data-fuyukawa] .reading-font-group button[aria-pressed="true"],
+body[data-fuyukawa] .reading-toolbar-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+}
+body[data-fuyukawa] .reading-toolbar-btn[data-copied="true"] {
+  border-color: #2f9e73;
+  background: #eefaf4;
+  color: #1f7a57;
+}
+body[data-fuyukawa] .article-shell[data-reading-font="sm"] .prose { font-size: 0.92rem; line-height: 1.88; }
+body[data-fuyukawa] .article-shell[data-reading-font="md"] .prose { font-size: 1rem; line-height: 1.95; }
+body[data-fuyukawa] .article-shell[data-reading-font="lg"] .prose { font-size: 1.12rem; line-height: 2.02; }
+html[data-reading-focus="1"] body[data-fuyukawa] .article-shell {
+  grid-template-columns: minmax(0, 780px);
+  justify-content: center;
+}
+html[data-reading-focus="1"] body[data-fuyukawa] .article {
+  background: #fffffff6;
+  padding: 28px 36px;
+  border-radius: 18px;
+  border: 1px solid #d7e2ee;
+  box-shadow: 0 18px 42px rgba(49, 66, 95, 0.08);
+}
+html[data-reading-focus="1"] body[data-fuyukawa] :is(.article-toc, .article-margin-character, .sakura-rain, .toy-dock, .site-footer) {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+@media (max-width: 760px) {
+  html[data-reading-focus="1"] body[data-fuyukawa] .article { padding: 18px 16px; }
+}
+@media print {
+  body[data-fuyukawa] .article-reading-toolbar { display: none !important; }
+}
+
+/* Hardcover book-spine feel for MemoryAlbum & one-click copy chips on About */
+body[data-fuyukawa] .album-tabs .album-step-btn {
+  width: 30px;
+  font-size: 1rem;
+  color: var(--accent);
+}
+body[data-fuyukawa] .album-tabs .album-step-btn:hover { color: var(--rose); }
+body[data-fuyukawa] .album-pages {
+  padding: 20px 22px;
+  border-radius: 16px;
+  border: 1px solid #d7e2ee;
+  background: linear-gradient(135deg, #fffdf9 0%, #f8fbff 100%);
+  box-shadow: 0 12px 28px rgba(49, 66, 95, 0.08);
+  overflow: hidden;
+}
+body[data-fuyukawa] .album-pages::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 59%;
+  width: 28px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, rgba(49, 66, 95, 0.07) 48%, rgba(49, 66, 95, 0.12) 50%, transparent);
+  pointer-events: none;
+}
+body[data-fuyukawa] .album-page:not([hidden]) {
+  animation: album-page-turn 260ms ease both;
+}
+@keyframes album-page-turn {
+  from { opacity: 0; transform: translateX(8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@media (max-width: 760px) {
+  body[data-fuyukawa] .album-pages { padding: 14px; }
+  body[data-fuyukawa] .album-pages::before { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-fuyukawa] .album-page:not([hidden]) { animation: none; }
+}
+body[data-fuyukawa] .about-copy-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+body[data-fuyukawa] .about-copy-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 6px;
+  border-radius: 999px;
+  border: 1px dashed #c8d8e8;
+  background: #ffffffd9;
+  color: var(--ink);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+body[data-fuyukawa] .about-copy-chip:hover,
+body[data-fuyukawa] .about-copy-chip:focus-visible {
+  border-color: var(--rose);
+  outline: none;
+}
+body[data-fuyukawa] .about-copy-chip[data-copied="true"] {
+  border-style: solid;
+  border-color: #2f9e73;
+  background: #eefaf4;
+  color: #1f7a57;
+}
+body[data-fuyukawa] .about-copy-chip-tag {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #edf5fd;
+  color: var(--accent);
+  font-size: 0.65rem;
+  font-family: Consolas, monospace;
+}

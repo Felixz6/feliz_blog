@@ -75,6 +75,24 @@ const shouldIndexArticle = getCanonicalPath(Astro.url.pathname) === Astro.url.pa
           <span>文章地址：<a href={articleUrl}>{articleUrl}</a></span>
         </div>
       </header>
+      <div class="article-reading-toolbar" data-article-reading-toolbar data-pagefind-ignore role="toolbar" aria-label="阅读工具栏">
+        <div class="reading-font-group" role="group" aria-label="正文字号">
+          <span class="reading-toolbar-caption">字号</span>
+          <button type="button" data-reading-font="sm" aria-pressed="false">小</button>
+          <button type="button" data-reading-font="md" aria-pressed="true">标准</button>
+          <button type="button" data-reading-font="lg" aria-pressed="false">大</button>
+        </div>
+        <div class="reading-action-group">
+          <button type="button" class="reading-toolbar-btn" data-reading-focus-toggle aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/></svg>
+            <span data-reading-focus-label>纯净阅读</span>
+          </button>
+          <button type="button" class="reading-toolbar-btn" data-reading-copy-link>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 1 0-7.07-7.07L11.4 4.5"/><path d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 1 0 7.07 7.07l1.42-1.42"/></svg>
+            <span data-reading-copy-label>复制链接</span>
+          </button>
+        </div>
+      </div>
       <div class="prose">
         <slot />
       </div>

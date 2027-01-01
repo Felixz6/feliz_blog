@@ -10,7 +10,9 @@ const pages = [
   <header class="manga-section-heading">
     <div><p class="section-kicker">FRAGMENTS OF MEMORY</p><h2 id="memory-album-title">藏在时光里的物语</h2></div>
     <div class="album-tabs" role="group" aria-label="选择彩页">
+      <button type="button" class="album-step-btn" data-album-prev aria-label="上一页" title="上一页">‹</button>
       {pages.map((page, i) => <button type="button" data-album-tab={i} aria-pressed={i === 0 ? "true" : "false"} aria-controls={`memory-page-${i}`} title={page.title}>{String(i + 1).padStart(2, "0")}</button>)}
+      <button type="button" class="album-step-btn" data-album-step-next aria-label="下一页" title="下一页">›</button>
     </div>
   </header>
   <div class="album-pages">

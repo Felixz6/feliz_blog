@@ -57,6 +57,17 @@ const nowDoing = currentSignals;
             Bilibili
           </a>}
         </nav>
+
+        <div class="about-copy-chips" role="group" aria-label="一键复制名片">
+          <button type="button" class="about-copy-chip" data-copy-chip={profileIdentity.handle} data-copy-label={profileIdentity.handle} title="点击复制 ID">
+            <span class="about-copy-chip-tag">ID</span>
+            <span data-copy-chip-text>{profileIdentity.handle}</span>
+          </button>
+          <button type="button" class="about-copy-chip" data-copy-chip="https://felizx.com/" data-copy-label="felizx.com" title="点击复制本站地址">
+            <span class="about-copy-chip-tag">SITE</span>
+            <span data-copy-chip-text>felizx.com</span>
+          </button>
+        </div>
       </div>
 
       <div class="about-status-card">
